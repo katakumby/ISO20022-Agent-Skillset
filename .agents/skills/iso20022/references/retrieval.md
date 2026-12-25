@@ -12,6 +12,9 @@ Global options precede the command: --snapshot ID, --budget CHARACTERS, and opti
 | resolve urn:iso:std:iso:20022:tech:xsd:pacs.008.001.14 | Namespace resolution |
 | search "AccountIdentification4Choice" --message pacs.008.001.14 --kind schema-type | Exact scoped schema search |
 | search "Constraints" --source src-000163 --kind source-section | Locate MDR rules in source text |
+| search PaymentExecution --kind business-model-view --under shared/reference/business-models/payments | Static model views in Payments |
+| search PaymentExecution --kind business-concept --all-scopes | Component definition candidates across publications |
+| search Deadline --kind business-model-view --domain securities --all-scopes | Model views filtered by domain |
 | search "account servicer" --kind participant --limit 5 | Contextual participants |
 | outline PATH | Available section headings and line numbers |
 | links PATH --match Constraints | Focused navigation without reading the entire index |
@@ -26,11 +29,13 @@ An explicit namespace is matched in full and case-sensitively. A foreign namespa
 
 Message filters match explicitly tagged references, not every MDR section that might discuss the message. Follow the message's mdr-evidence links or search its source/collection for rules. Most rules are source-section content; limiting everything to business-rule would miss them.
 
+For business model views, see [business model retrieval](business-model.md). A model domain or kind by itself still applies configured collection and edition defaults. Use --under with a model path or --all-scopes with explicit filters to bypass those defaults.
+
 ## Minimal sufficient reading
 
 Start with five candidates and a few focused sections. Do not load whole catalogs or every type dependency. Read the smallest evidence that preserves the condition, exception, table header/footnote or enclosing compositor needed for the claim.
 
-Every response supplies snapshot_id. Pin it in later calls. A pinned call reads that retained snapshot independently of the current active pointer. For read or metadata, repeat the same path/section with --offset NEXT_OFFSET until the needed selection is complete. Offsets are Unicode character positions in the selected text. selection_complete means there is no remaining text in the selected packaged section/file after this chunk; it does not certify that the original document's semantic section ends there. Follow source-section continuation links where present. contains_entire_selection indicates whether the complete selection fits in this one response. Combine prior chunks when offset is nonzero. partial_line means even a single row/line was split; never interpret the fragment as complete. Citation line numbers refer to the packaged file, while original PDF/DOCX/XSD locators remain in the reference.
+Every response supplies snapshot_id. Pin it in later calls. A pinned call reads that retained snapshot independently of the current active pointer. For read or metadata, repeat the same path/section with --offset NEXT_OFFSET until the needed selection is complete. Offsets are Unicode character positions in the selected text. selection_complete means there is no remaining text in the selected packaged section/file after this chunk; it does not certify that the original document's semantic section ends there. Follow source-section continuation links where present. contains_entire_selection indicates whether the complete selection fits in this one response. Combine prior chunks when offset is nonzero. partial_line means even a single row/line was split; never interpret the fragment as complete. Citation line numbers refer to the packaged file, while original workbook, PDF, DOCX and XSD locators remain in the reference.
 
 Search results include snippet_line. For a large table, use a line-range read around the relevant row and separately retrieve its header and applicable notes; a line range never establishes the complete surrounding rule. Search snippets can omit qualifiers. Compact metadata explicitly identifies omitted fields; inspect full metadata before relying on those fields. Increase the budget for justified complex work. No fixed limit permits silently omitting substantive constraints.
 

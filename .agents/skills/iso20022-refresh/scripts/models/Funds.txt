@@ -1,0 +1,100 @@
+sha256 6fce587cd53bfa62ff38b533b9e3a3e6d6ba0a4fea4e6033fed117a8412ab288
+[FundAndFundClass--1]
++ InvestmentFundFamily UmbrellaFund InvestmentFund SecuritiesQuantity Security SecuritiesRelatedFees InvestmentFundClass InvestmentFundClassProcessingCharacteristics TimeFrame
+InvestmentFundClass < Security
+InvestmentFundFamily - Family -- InvestmentFund - -
+UmbrellaFund - - -- InvestmentFund - SubFund
+InvestmentFund - - -- InvestmentFundClass - -
+SecuritiesQuantity - MinimumQuantity -- Security - ?
+Security - - -- SecuritiesRelatedFees - Fees
+InvestmentFundClass - FundClass -- InvestmentFundClassProcessingCharacteristics - ProcessingCharacteristics
+InvestmentFundClassProcessingCharacteristics - RelatedProcessingCharacteristics -- TimeFrame - DealingCutOffTimeFrame
+InvestmentFundClassProcessingCharacteristics - SubscriptionSettlementRelatedFundProcessing -- TimeFrame - SettlementCycle
+! The label at the Security end facing SecuritiesQuantity reads MinimumQuantityDebt up to the box edge. The end may be clipped. The view shows no multiplicities.
+! Two separate time frame relationships distinguish dealing cut-off from settlement cycle.
+
+[Order--1]
++ UmbrellaFund InvestmentFundFamily InvestmentFund InvestmentFundClass Security NetAssetValueCalculation PerformanceFactors ValuationStatistics
++ InvestmentFundTransaction InvestmentFundOrder InvestmentFundOrderExecution SecuritiesTradeExecution RedemptionOrder SwitchOrder SubscriptionOrder SwitchRedemptionLeg SwitchSubscriptionLeg
++ RedemptionExecution SwitchExecution SubscriptionExecution SwitchExecutionRedemptionLeg SwitchExecutionSubscriptionLeg
+InvestmentFundClass < Security
+InvestmentFundOrderExecution < SecuritiesTradeExecution
+RedemptionOrder < InvestmentFundOrder
+SwitchOrder < InvestmentFundOrder
+SubscriptionOrder < InvestmentFundOrder
+SwitchRedemptionLeg < RedemptionOrder
+SwitchSubscriptionLeg < SubscriptionOrder
+RedemptionExecution < InvestmentFundOrderExecution
+SwitchExecution < InvestmentFundOrderExecution
+SubscriptionExecution < InvestmentFundOrderExecution
+SwitchExecutionRedemptionLeg < RedemptionExecution
+SwitchExecutionSubscriptionLeg < SubscriptionExecution
+UmbrellaFund - - -- InvestmentFund - SubFund
+InvestmentFundFamily - Family -- InvestmentFund - -
+InvestmentFund - - -- InvestmentFundClass - -
+InvestmentFundClass - - -- NetAssetValueCalculation - -
+NetAssetValueCalculation - - -- PerformanceFactors - -
+NetAssetValueCalculation - - -- ValuationStatistics - -
+InvestmentFundClass - InvestmentFundClass -- InvestmentFundTransaction - -
+InvestmentFundTransaction - - -- InvestmentFundOrder - -
+InvestmentFundTransaction - - -- InvestmentFundOrderExecution - -
+InvestmentFundOrder - Order -- InvestmentFundOrderExecution - -
+SwitchOrder - RedemptionRelatedSwitchOrder -- SwitchRedemptionLeg - RedemptionLeg
+SwitchOrder - SubscriptionRelatedSwitchOrder -- SwitchSubscriptionLeg - SubscriptionLeg
+SwitchExecution - - -- SwitchExecutionRedemptionLeg - RedemptionLeg
+SwitchExecution - - -- SwitchExecutionSubscriptionLeg - SubscriptionLeg
+! Separate branches describe fund orders and their executions. Each switch has associations to its corresponding redemption and subscription legs. This view gives no multiplicities.
+
+[Account--1]
++ AccountContract AccountService Account CashAccount InvestmentAccount SecuritiesAccount InvestmentAccountContract InvestmentAccountService Reinvestment InvestmentPlan SidePocket InvestmentFundTax InvestmentAccountPartyRole CRSStatus FATCAStatus
+InvestmentAccountContract < AccountContract
+InvestmentAccountService < AccountService
+CashAccount < Account
+InvestmentAccount < Account
+SecuritiesAccount < Account
+AccountContract - - -- Account - -
+AccountContract - - -- AccountService - -
+AccountService - - -- Account - -
+InvestmentAccountContract - - -- InvestmentAccountService - -
+InvestmentAccountContract - - -- InvestmentAccount - -
+InvestmentAccountService - - -- Reinvestment - -
+InvestmentAccountService - - -- InvestmentPlan - SystematicInvestmentPlan
+InvestmentAccount - - -- CashAccount - -
+InvestmentAccount - - -- SecuritiesAccount - -
+InvestmentAccount - - -- SidePocket - -
+InvestmentAccount - - -- InvestmentFundTax - -
+InvestmentAccount - - -- InvestmentAccountPartyRole - -
+InvestmentAccountPartyRole - InvestmentAccountParty -- CRSStatus - -
+InvestmentAccountPartyRole - - -- FATCAStatus - -
+! Both tax status boxes are linked to InvestmentAccountPartyRole. The red outline on CRSStatus has no explanation in this view. Multiplicities are absent.
+
+[NAV--1]
++ SecuritiesPricing ValuationStatistics NetAssetValueCalculation PerformanceFactors Security InvestmentFundClass
+InvestmentFundClass < Security
+SecuritiesPricing 1 PriceChange -- ValuationStatistics * PriceChangeRelatedStatistics
+SecuritiesPricing * Pricing -- Security * Security
+ValuationStatistics * ValuationStatistics -- NetAssetValueCalculation 1 NetAssetValueCalculation
+NetAssetValueCalculation 0..1 NetAssetValueCalculation -- InvestmentFundClass 1 RelatedFund
+NetAssetValueCalculation 0..1 NetAssetValueCalculation -- PerformanceFactors 0..1 InvestmentFundPerformanceFactors
+
+[Parties--1]
++ Role InvestmentFundPartyRole AccountPartyRole Account InvestmentAccountPartyRole InvestmentAccount Auditor Settlor FundAdministratorRole FundAccountantRole FundManagerRole PlacementAgent Grantor FundPromoter LegalGuardianRole Investor Nominee TrusteeRole AdministratorRole
+InvestmentFundPartyRole < Role
+AccountPartyRole < Role
+Auditor < InvestmentFundPartyRole
+Settlor < InvestmentFundPartyRole
+FundAdministratorRole < InvestmentFundPartyRole
+FundAccountantRole < InvestmentFundPartyRole
+FundManagerRole < InvestmentFundPartyRole
+PlacementAgent < InvestmentFundPartyRole
+Grantor < InvestmentFundPartyRole
+FundPromoter < FundManagerRole
+InvestmentAccountPartyRole < AccountPartyRole
+InvestmentAccount < Account
+LegalGuardianRole < InvestmentAccountPartyRole
+Investor < InvestmentAccountPartyRole
+Nominee < InvestmentAccountPartyRole
+TrusteeRole < InvestmentAccountPartyRole
+AdministratorRole < InvestmentAccountPartyRole
+AccountPartyRole * PartyRole -- Account * Account
+! The hierarchy distinguishes FundAdministratorRole under InvestmentFundPartyRole from AdministratorRole under InvestmentAccountPartyRole.

@@ -58,3 +58,9 @@ Hashing and archive-member verification authenticate bytes only. The helper does
 ## Compatibility
 
 Target Python 3.10+ and SQLite FTS5 on Windows, macOS and Linux. Use UTF-8, portable relative paths, no network dependency, and read-only query connections. Do not change this format incompatibly under version 1.
+
+## Business model publications
+
+The optional `business_models` manifest object reports retained model workbooks, topics, placement counts and relationships. A model release records `base_manifest_sha256` for direct-parent verification. It preserves the typed metadata and tags of the parent documents. Navigation additions, new sources, worksheet evidence and component links appear in the export ledger under `business_model_updates`. The source register fingerprint changes. The detached archive descriptors retain their original scope.
+
+Model views use ordinary Markdown metadata and standard search tags. The `business_model` collection and domain tags apply to diagrams. The views do not advertise XML namespaces or claim additional message coverage. Rendering and review details live in `picture_checks`. The views are searchable without any workbook or maintenance dependency.

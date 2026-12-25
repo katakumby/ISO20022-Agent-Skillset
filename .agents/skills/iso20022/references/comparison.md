@@ -4,6 +4,7 @@ Resolve both sides explicitly: exact messages/namespaces, publication editions, 
 
 Compare matching subjects rather than entire manuals:
 - XML structure: roots, paths, types, sequence/choice, occurrences, facets and supplied dependencies.
+- [Business models](business-model.md) — compare source-scoped component variants, parent relationships, association ends and multiplicities. Keep differences in diagram coverage separate from confirmed changes to definitions.
 - Business behavior: purpose, roles, conditions, flows and MDR rules.
 - Codes: separately versioned publications, values, meanings and applicability.
 

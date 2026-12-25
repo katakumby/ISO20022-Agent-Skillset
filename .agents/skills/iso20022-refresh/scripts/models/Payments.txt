@@ -1,0 +1,129 @@
+sha256 f75ec6bcfd4b28d0664345c5e1bf81350ed050a3c3adf9159c8b53e7837b20b9
+[Execution--1]
++ PaymentExecution Payment PaymentInitiation PaymentInstruction PaymentProcessing CashSettlement ServiceLevel CashAccount Reservation
+PaymentInitiation < PaymentExecution
+PaymentInstruction < PaymentExecution
+Payment * Payment -- PaymentExecution 1..* PaymentExecution
+PaymentExecution * Previous -- PaymentInstruction 0..1 Next
+PaymentExecution 0..1 PaymentExecution -- PaymentProcessing * ProcessingInstructions
+PaymentProcessing 0..1 PaymentProcessing -- ServiceLevel 0..1 ServiceLevel
+PaymentInstruction ? SettlementInstruction -- CashSettlement 1 RelatedPaymentInstruction
+CashSettlement 0..1 RelatedSettlementInstruction -- CashAccount 0..1 SettlementAccount
+CashSettlement * SettlementInstruction -- Reservation 0..1 Reservation
+! A5 places SettlementInstruction beside PaymentInstruction and RelatedPaymentInstruction beside CashSettlement. Flow A7 places the roles at opposite ends. The upper multiplicity overlaps the role label here and remains uncertain.
+! The generalization to PaymentExecution and the Previous / Next association are separate. The worksheet describes execution in prose. Its wording alone cannot establish that an interbank instruction is mandatory. The Flow notes use “possibly”.
+
+[PaymentParties--1]
++ Role PaymentPartyRole SettlementPartyRole DebtorRole InitiatingPartyRole CreditorRole DebtorAgentRole IntermediaryAgentRole CreditorAgentRole InstructingAgentRole ForwardingAgentRole InstructedAgentRole PaymentObligationPartyRole UltimateDebtorRole UltimateCreditorRole CashSettlementInstructionPartyRole InstructingReimbursementAgent InstructedReimbursementAgent ThirdReimbursementAgent CashClearingSystem SettlementInstructionSystemRole
+PaymentPartyRole < Role
+PaymentObligationPartyRole < Role
+SettlementPartyRole < Role
+DebtorRole < PaymentPartyRole
+InitiatingPartyRole < PaymentPartyRole
+CreditorRole < PaymentPartyRole
+DebtorAgentRole < PaymentPartyRole
+IntermediaryAgentRole < PaymentPartyRole
+CreditorAgentRole < PaymentPartyRole
+InstructingAgentRole < PaymentPartyRole
+ForwardingAgentRole < PaymentPartyRole
+InstructedAgentRole < PaymentPartyRole
+UltimateDebtorRole < PaymentObligationPartyRole
+UltimateCreditorRole < PaymentObligationPartyRole
+CashSettlementInstructionPartyRole < SettlementPartyRole
+InstructingReimbursementAgent < CashSettlementInstructionPartyRole
+InstructedReimbursementAgent < CashSettlementInstructionPartyRole
+ThirdReimbursementAgent < CashSettlementInstructionPartyRole
+SettlementInstructionSystemRole < CashSettlementInstructionPartyRole
+CashClearingSystem * System -- SettlementInstructionSystemRole 0..1 SystemRole
+! The long Role branch to PaymentObligationPartyRole crosses other boxes. Keep the ultimate parties separate from direct debtor and creditor roles. The hierarchy assigns no sender or receiver for a particular message.
+
+[Flow--1]
++ Obligation ObligationFulfilment PaymentObligation Payment PaymentExecution CreditInstrument BulkPayment IndividualPayment PaymentInitiation PaymentInstruction ChequeIssue BookEntry DirectDebit CardPayment CreditTransfer CashDeposit ChequePayment CashSettlement CashDelivery CashEntry
+PaymentObligation < Obligation
+Payment < ObligationFulfilment
+BulkPayment < Payment
+IndividualPayment < Payment
+DirectDebit < IndividualPayment
+CardPayment < IndividualPayment
+CreditTransfer < IndividualPayment
+CashDeposit < IndividualPayment
+ChequePayment < IndividualPayment
+PaymentInitiation < PaymentExecution
+PaymentInstruction < PaymentExecution
+CashDelivery < CreditInstrument
+ChequeIssue < CreditInstrument
+BookEntry < CreditInstrument
+Obligation - ObligationOffset -- ObligationFulfilment - Offset
+PaymentObligation ? PaymentObligation -- Payment ? PaymentOffset
+Payment * RelatedPayment -- CreditInstrument 1..* CreditMethod
+Payment * Payment -- PaymentExecution 1..* PaymentExecution
+BulkPayment 0..1 BulkPayment -- IndividualPayment * Groups
+PaymentExecution * Previous -- PaymentInstruction 0..1 Next
+PaymentInstruction 1 RelatedPaymentInstruction -- CashSettlement 1 SettlementInstruction
+BookEntry 0..1 CreditRelatedBookEntry -- CashEntry * CreditEntry
+BookEntry 0..1 DebitRelatedBookEntry -- CashEntry * DebitEntry
+BookEntry 0..1 - -- CashEntry 1..* CashEntry
+! A7 places RelatedPaymentInstruction beside PaymentInstruction and SettlementInstruction beside CashSettlement. Compare Execution A5 before interpreting these roles.
+! The name Flow describes a static view of components. The overlapping labels on the BookEntry connections make role pairing uncertain. Compare CreditInstrument and Obligation separately.
+
+[Obligation--1]
++ PaymentObligation Payment PaymentTerms ForeignExchangeTrade ContactPoint Document DateTimePeriod
+PaymentObligation * PaymentObligation -- Payment * PaymentOffset
+PaymentObligation 1 RelatedPaymentObligation -- PaymentTerms 1 PaymentTerms
+PaymentObligation * ResultingSettlement -- ForeignExchangeTrade 0..1 ExchangeRateInformation
+PaymentObligation 0..1 RemittanceRelatedPayment -- ContactPoint * RemittanceLocation
+PaymentObligation 0..1 - -- Document * AssociatedDocument
+PaymentTerms 1 RelatedPaymentTerms -- DateTimePeriod 1 PaymentPeriod
+! Both ends linking PaymentTerms to the obligation and period have minus signs. RemittanceLocation also has a minus sign. DateTimePeriod carries the DICO_BusinessComponentsDataTypes package label.
+
+[Payment--1]
++ CurrencyExchange Payment SettlementTimeRequest ForeignExchangeTrade PaymentExecution PaymentObligation PaymentStatus PaymentIdentification Tax CreditInstrument
+CurrencyExchange * CurrencyExchange -- Payment 1 RelatedPayment
+CurrencyExchange 1 AgreedRate -- ForeignExchangeTrade 0..1 CurrencyExchangeForForeignExchangeTrade
+ForeignExchangeTrade 0..1 ExchangeRateInformation -- PaymentObligation * ResultingSettlement
+Payment 0..1 Payment -- SettlementTimeRequest 0..1 SettlementTimeRequest
+Payment * Payment -- PaymentExecution 1..* PaymentExecution
+Payment * PaymentOffset -- PaymentObligation * PaymentObligation
+Payment 0..1 Payment -- PaymentStatus * PaymentStatus
+Payment 1 Payment -- PaymentIdentification * PaymentRelatedIdentifications
+Payment 0..1 RelatedPaymentSettlement -- Tax * TaxOnPayment
+Payment * RelatedPayment -- CreditInstrument 1..* CreditMethod
+! Several role labels converge below Payment. The Payment end at PaymentIdentification and RelatedPayment at CurrencyExchange carry minus signs. Check the center labels visually if the precise pairing matters.
+
+[CreditInstrument--1]
++ Payment CreditInstrument CashDelivery BookEntry ChequeIssue Cheque ChequePartyRole CashAccount Drawer Drawee Payee
+CashDelivery < CreditInstrument
+BookEntry < CreditInstrument
+ChequeIssue < CreditInstrument
+Drawer < ChequePartyRole
+Drawee < ChequePartyRole
+Payee < ChequePartyRole
+Payment * RelatedPayment -- CreditInstrument 1..* CreditMethod
+ChequeIssue 1 ChequeDelivery -- Cheque 1 Cheque
+Cheque * Cheque -- ChequePartyRole * ChequePartyRole
+Cheque * Cheque -- CashAccount 1 CashAccount
+! Minus signs mark both ends of the Cheque and CashAccount connection.
+
+[Bank Services Billing--1]
++ Tax CurrencyExchange Account AccountPartyRole CashAccount AccountServicerRole AccountOwnerRole Charges AccountService CashAccountService CashAccountContract DateTimePeriod BankOperation BankTransaction Entry Balance CashEntry
+CashAccount < Account
+AccountServicerRole < AccountPartyRole
+AccountOwnerRole < AccountPartyRole
+CashAccountService < AccountService
+BankOperation < CashAccountService
+CashEntry < Entry
+Tax - - -- CurrencyExchange - -
+CurrencyExchange - - -- Account - -
+Tax - - -- CashAccount - TaxAccount
+Account - - -- AccountPartyRole - PartyRole
+Account - - -- DateTimePeriod - ReportedPeriod
+Account - - -- Entry - -
+Account - - -- Balance - -
+Charges - AccountAdministrationCharge -- AccountService - Services
+CashAccount - - -- CashAccountService - -
+CashAccount - - -- CashAccountContract - -
+CashAccountService - Services -- CashAccountContract - -
+BankOperation - - -- BankTransaction - OperationType
+BankTransaction - - -- Entry - -
+Entry - BalanceEntry -- Balance - -
+! No multiplicities are shown. OperationType has a minus sign and DateTimePeriod carries the DICO_BusinessComponentsDataTypes package label.

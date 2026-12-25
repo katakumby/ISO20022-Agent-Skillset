@@ -1,0 +1,246 @@
+sha256 b61b7b66b4b4ef508c88886e7504876973f94d8a0ec7d90e0c72359181b2c89a
+[Trade--1]
++ Allocation SecuritiesOrder CrossTrade Trade SecuritiesTrade SecuritiesFinancing InvestmentFundTransaction SecuritiesTransaction SecuritiesLending RepurchaseAgreement
+SecuritiesTrade < Trade
+CrossTrade < SecuritiesOrder
+InvestmentFundTransaction < SecuritiesTrade
+SecuritiesTransaction < SecuritiesTrade
+SecuritiesLending < SecuritiesFinancing
+RepurchaseAgreement < SecuritiesFinancing
+Allocation * SecuritiesOrderAllocation -- SecuritiesOrder 0..1 SecuritiesOrder
+Allocation * TradeAllocation -- SecuritiesTrade 0..1 SecuritiesTrade
+SecuritiesTrade 1 OrderExecution -- SecuritiesOrder 0..1 RelatedOrder
+SecuritiesOrder - SellSideOrder -- CrossTrade - SellSideRelatedCrossTrade
+SecuritiesOrder - BuySideOrder -- CrossTrade - BuySideRelatedCrossTrade
+SecuritiesTrade 0..1 ClosingLegExecution -- SecuritiesFinancing 0..1 SecuritiesFinancingClosingData
+SecuritiesTrade 0..1 OpeningLegExecution -- SecuritiesFinancing 0..1 SecuritiesFinancingOpeningData
+! The green lines identify the buy side and opening leg. The red lines identify the sell side and closing leg. A separate horizontal link repeats the closing-leg labels between SecuritiesTrade and SecuritiesFinancing without explicit multiplicities.
+
+[Execution--1]
++ Trade Market SecuritiesTrade TradingMarket SecuritiesPricing SecuritiesTradeExecution PaymentObligation ForeignExchangeTrade SecuritiesDeliveryObligation SecuritiesSettlement SafekeepingPlace Payment CurrencyExchange
+SecuritiesTrade < Trade
+TradingMarket < Market
+Trade - Trade -- Market - Market
+SecuritiesPricing * TradePrice -- SecuritiesTrade 0..1 SecuritiesTrade
+SecuritiesPricing 1 DealPrice -- SecuritiesTradeExecution 0..1 SecuritiesTradeExecution
+SecuritiesTrade 1 RelatedTrade -- SecuritiesTradeExecution ? TradingExecution
+SecuritiesTradeExecution 1 SecuritiesTradeExecution -- SecuritiesDeliveryObligation * SecuritiesDeliveryObligation
+SecuritiesTradeExecution 1 SecuritiesTradeExecution -- SecuritiesSettlement * SecuritiesSettlement
+SecuritiesSettlement 1 SecuritiesSettlement -- SafekeepingPlace 1 RequestedSafekeepingPlace
+SecuritiesTradeExecution 1 ExecutedSecuritiesTrade -- PaymentObligation * PaymentObligation
+PaymentObligation * ResultingSettlement -- ForeignExchangeTrade 0..1 ExchangeRateInformation
+PaymentObligation ? PaymentObligation -- Payment * PaymentOffset
+ForeignExchangeTrade 0..1 CurrencyExchangeForForeignExchangeTrade -- CurrencyExchange 1 AgreedRate
+CurrencyExchange * CurrencyExchange -- Payment 1 RelatedPayment
+! The TradingExecution and PaymentObligation end markers overlap neighboring text.
+
+[Financing--1]
++ Interest InterestCalculation InterestManagement SecuritiesFinancing SecuritiesLending Agreement SecuritiesFinancingAgreement SecuritiesTrade SecuritiesTradeExecution
+SecuritiesLending < SecuritiesFinancing
+SecuritiesFinancingAgreement < Agreement
+Interest * Interest -- SecuritiesFinancing * SecuritiesFinancing
+Interest - Interest -- InterestCalculation - InterestCalculation
+InterestCalculation - InterestCalculation -- InterestManagement - RelatedInterestManagement
+SecuritiesFinancing 0..1 SecuritiesFinancingTrade -- SecuritiesFinancingAgreement 1 FinancingAgreement
+SecuritiesFinancing 0..1 SecuritiesFinancingOpeningData -- SecuritiesTrade 0..1 OpeningLegExecution
+SecuritiesFinancing 0..1 SecuritiesFinancingClosingData -- SecuritiesTrade 0..1 ClosingLegExecution
+SecuritiesTrade 1 RelatedTrade -- SecuritiesTradeExecution * TradingExecution
+! Opening and closing data connect to SecuritiesTrade through separately labeled green and red associations.
+
+[Financing--2]
++ InvestmentFund InvestmentFundClass InvestmentAccount Security SecuritiesTransfer SecuritiesAccount SafekeepingPlace SecuritiesBalance SecuritiesQuantity SecuritiesOrderExecutionInstruction SecuritiesOrder Adjustment SecuritiesTradeIdentification SecuritiesTrade SecuritiesTradeExecution
++ ObligationFulfilment PairOff Tax SourceOfPrice TradingMarket Issuance LotBreakdown CorporateActionEvent CorporateActionEventRegistration SecuritiesPricing SecuritiesConversion CurrencyExchange ForeignExchangeTrade
++ VariableInterest Index Derivative Option Asset AssetHolding HaircutValuation Collateral SecuritiesFinancing InterestCalculation Debt Interest
+PairOff < ObligationFulfilment
+Option < Derivative
+InvestmentFund - - -- InvestmentFundClass - -
+InvestmentFundClass - InvestmentFundClass -- InvestmentAccount - -
+InvestmentAccount - - -- SecuritiesAccount - -
+Security - - -- SecuritiesTransfer - -
+Security - SecurityIdentification -- SecuritiesQuantity - -
+SecuritiesTransfer - - -- Tax - TransferTax
+SecuritiesTransfer - - -- SecuritiesAccount - Account
+SecuritiesTransfer - - -- SecuritiesQuantity - TransferredQuantity
+SecuritiesAccount - - -- SafekeepingPlace - -
+SecuritiesAccount - - -- SecuritiesBalance - -
+SafekeepingPlace - - -- SecuritiesBalance - -
+SecuritiesAccount - OrderingAccount -- SecuritiesOrder - -
+SecuritiesBalance - AvailableQuantityBalance -- SecuritiesQuantity - AvailableQuantity
+SecuritiesBalance - AggregateQuantityBalance -- SecuritiesQuantity - AggregateQuantity
+PairOff - - -- SecuritiesQuantity - -
+SecuritiesOrderExecutionInstruction - ExecutionInstructions -- SecuritiesOrder - -
+Adjustment - - -- SecuritiesOrder - -
+SecuritiesOrder - - -- SecuritiesQuantity - OrderedQuantity
+SecuritiesOrder - - -- SecuritiesTrade - OrderExecution
+SecuritiesTradeIdentification - SecuritiesTradeRelatedIdentifications -- SecuritiesTrade - IdentifiedTrade
+SecuritiesTrade - - -- SecuritiesTradeExecution - TradingExecution
+SecuritiesTradeExecution - - -- SecuritiesPricing - DealPrice
+SecuritiesOrder - Order -- SecuritiesPricing - OrderPrice
+SecuritiesOrder - - -- TradingMarket - PlaceOfTrade
+SourceOfPrice - - -- TradingMarket - MarketIdentification
+LotBreakdown - QuoteLot -- TradingMarket - QuoteLotMarket
+LotBreakdown - RoundLot -- TradingMarket - RoundLotMarket
+LotBreakdown - - -- SecuritiesPricing - LotPrice
+TradingMarket - MinimumTradedQuantityMarket -- SecuritiesQuantity - MinimumTradedNominalQuantity
+TradingMarket - MaximumTradedQuantityMarket -- SecuritiesQuantity - MaximumTradedNominalQuantity
+TradingMarket - IssuePlace -- Issuance - -
+Issuance - - -- SecuritiesQuantity - Minimum
+Issuance - - -- SecuritiesPricing - OriginalIssueDiscount
+Issuance - - -- CorporateActionEvent - EventInformation
+CorporateActionEvent - - -- CorporateActionEventRegistration - -
+CorporateActionEvent - - -- CurrencyExchange - ExchangeRate
+SecuritiesPricing - ConversionPrice -- SecuritiesConversion - -
+SecuritiesConversion - CurrencyExchangeForSecuritiesConversion -- CurrencyExchange - ConversionUnitCurrency
+CurrencyExchange - AgreedRate -- ForeignExchangeTrade - CurrencyExchangeForForeignExchangeTrade
+CurrencyExchange - ExchangeRate -- AssetHolding - -
+CurrencyExchange - - -- Tax - -
+Tax - InterestTax -- Interest - -
+VariableInterest - - -- Index - -
+Index - - -- SecuritiesPricing - -
+VariableInterest - - -- InterestCalculation - -
+InterestCalculation - NextInterest -- Debt - DebtInstrument
+InterestCalculation - - -- Interest - -
+Interest - - -- SecuritiesFinancing - -
+Interest - - -- AssetHolding - -
+SecuritiesFinancing - - -- SecuritiesPricing - EndPrice
+Derivative - - -- SecuritiesPricing - ExercisePrice
+Derivative - - -- Asset - UnderlyingAsset
+Asset - - -- AssetHolding - AssetValue
+AssetHolding - - -- HaircutValuation - Haircut
+AssetHolding - - -- Collateral - -
+! The second Financing image is a wide network of components. Most connectors omit multiplicities. InterestTax is printed well above the outer Tax to Interest connector. The labels around CurrencyExchange and the two quantity links to TradingMarket merit visual verification.
+! SecuritiesFinancing elements of type CurrencyAndAmount are DealAmount, ForfeitRepurchaseAmount, OpeningSettlementAmount, PremiumAmount, TerminationAmountPerPieceOfCollateral and TerminationTransactionAmount.
+! SecuritiesFinancing elements of type ISODateTime are OpeningSettlementDate, RateChangeDateTime, TerminationDateTime and EarliestCallBackDate.
+! SecuritiesFinancing elements of type YesNoIndicator are InterestPayment, MaturityDateModification [0..1], RevaluationIndicator, ReturnLegInstruction and SpreadTransaction.
+! SecuritiesFinancing elements RepurchaseRate and StockLoanMargin use PercentageRate. Identification and VariableRateSupport use Max35Text. TotalNumberOfCollateralInstructions and TransactionCallDelay use Max3NumericText. RepurchaseType uses RepurchaseTypeCode. Type uses SecuritiesTransactionTypeV2Code.
+
+[Flows--1]
++ SecuritiesPostTradeBooking SecuritiesOrder Obligation ObligationFulfilment PaymentObligation SecuritiesDeliveryObligation Payment SecuritiesTransfer PairOff Novation Clearing BuyIn Netting SecuritiesClearing Rollover SecuritiesTradeExecution SecuritiesSettlement
+PaymentObligation < Obligation
+SecuritiesDeliveryObligation < Obligation
+Payment < ObligationFulfilment
+SecuritiesTransfer < ObligationFulfilment
+PairOff < ObligationFulfilment
+Netting < ObligationFulfilment
+Novation < ObligationFulfilment
+Clearing < ObligationFulfilment
+BuyIn < ObligationFulfilment
+Rollover < ObligationFulfilment
+SecuritiesClearing < Clearing
+SecuritiesPostTradeBooking 1 BookingInstructions -- SecuritiesOrder 0..1 RelatedOrder
+Obligation * ResultingObligation -- ObligationFulfilment 1 OriginalObligationProcess
+Obligation * ObligationOffset -- ObligationFulfilment 0..1 Offset
+PaymentObligation ? PaymentObligation -- SecuritiesTradeExecution 1 ExecutedSecuritiesTrade
+PaymentObligation ? PaymentObligation -- Payment * PaymentOffset
+SecuritiesDeliveryObligation * SecuritiesDeliveryObligation -- SecuritiesTradeExecution 1 SecuritiesTradeExecution
+SecuritiesDeliveryObligation * SecuritiesDeliveryObligation -- SecuritiesTransfer * SecuritiesTransfer
+SecuritiesTradeExecution 1 SecuritiesTradeExecution -- SecuritiesSettlement * SecuritiesSettlement
+Payment 0..1 Payment -- SecuritiesSettlement 1 RelatedSecuritiesSettlement
+SecuritiesTransfer 1 TransferOperation -- SecuritiesSettlement 0..1 RelatedSettlement
+Novation * Novation -- SecuritiesClearing 0..1 SecuritiesClearing
+Netting * Netting -- SecuritiesClearing 0..1 RelatedSecuritiesClearingProcess
+BuyIn * BuyIn -- SecuritiesClearing 0..1 RelatedSecuritiesClearingProcess
+! ResultingObligation and ObligationOffset are separate associations. The upper payment obligation markers overlap the role labels. The booking and order pair appears separately above the obligation network.
+
+[Balance--1]
++ Account Balance Entry SecuritiesAccount SecuritiesBalance SecuritiesEntry SafekeepingPlace CurrencyExchange SecuritiesQuantity
+SecuritiesAccount < Account
+SecuritiesBalance < Balance
+SecuritiesEntry < Entry
+Account * Account -- Entry * Entry
+Account 1 Account -- Balance 1..* Balance
+Balance * Balance -- Entry * BalanceEntry
+SecuritiesAccount * SecuritiesAccount -- SecuritiesEntry * SecuritiesEntry
+SecuritiesAccount 0..1 SecuritiesAccount -- SecuritiesBalance * SecuritiesBalance
+SafekeepingPlace * SafekeepingPlace -- SecuritiesBalance 0..1 SecuritiesBalance
+SecuritiesBalance 1 CurrencyExchangeForSecuritiesBalance -- CurrencyExchange * ExchangeRate
+SecuritiesEntry 0..1 Entry -- SecuritiesQuantity 1 FinancialInstrumentQuantity
+SecuritiesBalance 0..1 AvailableQuantityBalance -- SecuritiesQuantity ? AvailableQuantity
+SecuritiesBalance 0..1 RelatedSubBalance -- SecuritiesQuantity 1 SubBalanceQuantity
+SecuritiesBalance 0..1 UnavailableQuantityBalance -- SecuritiesQuantity 1 UnavailableQuantity
+SecuritiesBalance 0..1 AggregateQuantityBalance -- SecuritiesQuantity 1 AggregateQuantity
+! Four colored associations link SecuritiesBalance and SecuritiesQuantity. The AvailableQuantity end is close to the FinancialInstrumentQuantity line and the markers near SecuritiesBalance are crowded.
+
+[SecurityAttributes--1]
++ Leg Asset SecuritiesConversion Rating Security SecuritiesRestriction SecuritiesPricing Dividend VariableInterest Sector BasicSecuritiesRegistration ComponentSecurity
+Security < Asset
+Leg * LegAdditionalInformation -- Asset 0..1 RelatedAsset
+Security 0..1 - -- Rating * Rating
+Security 1 SecurityIdentification -- SecuritiesConversion * Conversion
+Security 0..1 - -- SecuritiesRestriction * Restriction
+Security * - -- Dividend * Dividend
+Security 0..1 - -- ComponentSecurity * ComponentSecurity
+Security 0..1 - -- BasicSecuritiesRegistration * Registration
+Security 1 - -- Sector 1 Sector
+Security 1 RelatedVariableInterest -- VariableInterest 0..1 BenchmarkReference
+Security * - -- SecuritiesPricing * Pricing
+! Security is a specialization of Asset. Several of the associations have a role label at only one end.
+
+[SecurityIdentification--1]
++ GenericIdentification ISINIdentifier DateTimePeriod LocalName SecuritiesIdentification Security TradingMarket
+GenericIdentification 1 GenericIdentification -- SecuritiesIdentification 1 RelatedSecuritiesIdentification
+SecuritiesIdentification - - -- ISINIdentifier - SecurityIdentification
+DateTimePeriod * ValidityPeriod -- SecuritiesIdentification 1 RelatedSecuritiesIdentification
+LocalName 1 Name -- SecuritiesIdentification 0..1 RelatedSecurity
+Security 1..* IdentifiedSecurity -- SecuritiesIdentification * Identification
+SecuritiesIdentification ? ListedSecurityTradingIdentification -- TradingMarket * ApplicableTradingMarket
+Security - TradedSecurity -- TradingMarket - TradingMarket
+SecuritiesIdentification 1 PrimeIdentification -- SecuritiesIdentification 1..* RelatedOtherIdentification
+! The directed line points toward ISINIdentifier, labeled DICO_SimpleTypes. GenericIdentification is labeled DICO_BusinessComponentsDataTypes. The loop connects the prime identification to other identifications.
+
+[SecuritiesParties--1]
++ ContactPoint Party PhoneAddress PostalAddress ElectronicAddress PartyIdentificationInformation PartyName DateTimePeriod PhysicalDelivery MailingInstructions Country ChequeIssue PersonIdentification OrganisationIdentification OrganisationName PersonName
+PhoneAddress < ContactPoint
+PostalAddress < ContactPoint
+ElectronicAddress < ContactPoint
+PersonIdentification < PartyIdentificationInformation
+OrganisationIdentification < PartyIdentificationInformation
+PersonName < PartyName
+OrganisationName < PartyName
+ContactPoint - ContactPoint -- Party - RelatedParty
+Party - IdentifiedParty -- PartyIdentificationInformation - Identification
+PartyIdentificationInformation - PartyIdentification -- PartyName - PartyName
+OrganisationIdentification - Organisation -- OrganisationName - OrganisationName
+PersonIdentification - Identification -- PersonName - PersonName
+PostalAddress - RelatedPostalAddress -- DateTimePeriod - ValidityPeriod
+PostalAddress - ? -- PhysicalDelivery - PhysicalDelivery
+PostalAddress - ? -- MailingInstructions - MailingInstructions
+PostalAddress - ? -- Country - Country
+PostalAddress - DeliverTo -- ChequeIssue - ChequeIssue
+! The labels Address and RelatedPostalAddress overlap other text on or near PostalAddress. Their precise assignments to the downward connectors need checking.
+
+[TradeParties--1]
++ TradePartyRole Trade SecuritiesTrade TradeRegulator Broker TradeOriginatorRole AllocationPartyRole InvestorRole SecuritiesTradePartyRole AffirmingPartyRole AccountingAgent ClearingBroker ExecutingBrokerRole StepInBroker StepOutBroker LocalBroker
+TradeRegulator < TradePartyRole
+Broker < TradePartyRole
+TradeOriginatorRole < TradePartyRole
+AllocationPartyRole < TradePartyRole
+InvestorRole < TradePartyRole
+SecuritiesTradePartyRole < TradePartyRole
+AffirmingPartyRole < SecuritiesTradePartyRole
+AccountingAgent < SecuritiesTradePartyRole
+ClearingBroker < Broker
+ExecutingBrokerRole < Broker
+StepInBroker < Broker
+StepOutBroker < Broker
+LocalBroker < Broker
+SecuritiesTrade < Trade
+TradePartyRole 1 TradePartyRole -- Trade * Trade
+SecuritiesTradePartyRole * PartyRole -- SecuritiesTrade * SecuritiesTrade
+
+[SettlementParties--1]
++ SettlementPartyRole CentralClearingCounterpartyRole ClearingPlace SecuritiesSettlementPartyRole ReceivingSettlementParty DeliveringSettlementParty PlaceOfSettlement DeliverersIntermediary LocalSettlementAgentRole DeliverersCustodian ReceiversCustodian ReceiversIntermediary DeliveringAgent ReceivingAgent
+CentralClearingCounterpartyRole < SettlementPartyRole
+ClearingPlace < SettlementPartyRole
+SecuritiesSettlementPartyRole < SettlementPartyRole
+ReceivingSettlementParty < SecuritiesSettlementPartyRole
+DeliveringSettlementParty < SecuritiesSettlementPartyRole
+PlaceOfSettlement < SecuritiesSettlementPartyRole
+DeliverersIntermediary < SecuritiesSettlementPartyRole
+LocalSettlementAgentRole < SecuritiesSettlementPartyRole
+DeliverersCustodian < SecuritiesSettlementPartyRole
+ReceiversCustodian < SecuritiesSettlementPartyRole
+ReceiversIntermediary < SecuritiesSettlementPartyRole
+DeliveringAgent < SecuritiesSettlementPartyRole
+ReceivingAgent < SecuritiesSettlementPartyRole
+! DeliveringSettlementParty carries the package text “from DeliveringAgent” while the neighboring classes display DICO_BusinessComponents.
