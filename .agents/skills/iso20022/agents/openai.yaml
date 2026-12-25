@@ -1,6 +1,6 @@
 interface:
   display_name: "ISO 20022 Research"
-  short_description: "Research the embedded ISO 20022 knowledge base"
-  default_prompt: "Use $iso20022 to answer from the embedded knowledge base with exact versions and source citations."
+  short_description: "Research ISO 20022 messages and business models"
+  default_prompt: "Use $iso20022 to explain ISO 20022 messages and business models from the offline knowledge base, citing the exact sources."
 policy:
   allow_implicit_invocation: true

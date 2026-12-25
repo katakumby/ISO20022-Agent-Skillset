@@ -1,0 +1,85 @@
+sha256 54c82ffdae508f007d20af61517f24632b057f0051091bcbe31a610d61ac4ac8
+[Meeting--1]
++ Meeting VotingCondition ContactPoint ProxyAppointmentCondition Quorum AdditionalRight MeetingParticipation ResolutionProposal IncentivePremium PowerOfAttorneyRequirements
+VotingCondition 0..1 ContactPointForVote -- ContactPoint 1..* VoteLocation
+ContactPoint 1 NotificationAddress -- ProxyAppointmentCondition 0..1 RelatedProxyAppointment
+Meeting 0..1 - -- VotingCondition * VotingCondition
+Meeting * ContactPointForMeeting -- ContactPoint 1..* MeetingLocation
+Meeting - - -- ProxyAppointmentCondition - ProxyAppointmentConditions
+Meeting 0..1 - -- Quorum * Quorum
+Meeting 0..1 - -- AdditionalRight * AdditionalRight
+Meeting 0..1 - -- MeetingParticipation * Participation
+Meeting 0..1 - -- ResolutionProposal * ResolutionProposalConditions
+Meeting 1 - -- IncentivePremium 0..1 IncentivePremium
+Meeting - - -- PowerOfAttorneyRequirements - PowerOfAttorneyRequirements
+! The two multiplicities by VotingCondition are closely spaced. The upper one is beside the contact association and the lower one is beside the meeting association.
+
+[Deadlines--1]
++ Meeting Deadline MeetingDeadline SecuritiesRegistrationDeadline SecuritiesBlockingDeadline VoteWithPremiumDeadline AdditionalRightDeadline VoteRegistrationDeadline ResolutionProposalDeadline AttendanceConfirmationDeadline ProxyAppointmentDeadline VoteRevocabilityDeadline MeetingParticipationRegistrationDeadline VoteDeadline
+MeetingDeadline < Deadline
+SecuritiesRegistrationDeadline < Deadline
+SecuritiesBlockingDeadline < Deadline
+VoteWithPremiumDeadline < MeetingDeadline
+AdditionalRightDeadline < MeetingDeadline
+VoteRegistrationDeadline < MeetingDeadline
+ResolutionProposalDeadline < MeetingDeadline
+AttendanceConfirmationDeadline < MeetingDeadline
+ProxyAppointmentDeadline < MeetingDeadline
+VoteRevocabilityDeadline < MeetingDeadline
+MeetingParticipationRegistrationDeadline < MeetingDeadline
+VoteDeadline < MeetingDeadline
+Meeting 0..1 RelatedMeeting -- Deadline * Deadline
+! The nine lower deadline types descend from MeetingDeadline. SecuritiesRegistrationDeadline and SecuritiesBlockingDeadline branch directly from Deadline.
+
+[Servicing--1]
++ Quorum MeetingParticipation ContactPoint ProxyAppointmentCondition Resolution Meeting IssuerMeeting InstructionForMeeting MeetingServicing ProxyAppointment MeetingResultDissemination
+IssuerMeeting < Meeting
+Quorum - Quorum -- Meeting - Meeting
+MeetingParticipation - Participation -- Meeting - Meeting
+ContactPoint - MeetingLocation -- Meeting - ContactPointForMeeting
+ContactPoint - NotificationAddress -- ProxyAppointmentCondition - RelatedProxyAppointment
+Resolution - AgendaItem -- Meeting - Meeting
+Meeting - MeetingSpecification -- MeetingServicing - MeetingServicing
+InstructionForMeeting - MeetingInstruction -- MeetingServicing - RelatedServicing
+InstructionForMeeting 0..1 RelatedMeetingInstruction -- ProxyAppointment * ProxyAppointment
+MeetingServicing 0..1 MeetingResultDissemination -- MeetingResultDissemination * RelatedServicing
+! The role labels beside MeetingServicing and MeetingResultDissemination are reversed relative to the Result view. Preserve each placement in its source context.
+
+[Instruction--1]
++ MeetingServicing Meeting InstructionForMeeting ProxyAppointment SecuritiesAccount MeetingAttendance VoteInstructionRequest SecuritiesBalance AttendanceCard Vote ContactPoint Resolution
+MeetingServicing 0..1 MeetingServicing -- Meeting 1..* MeetingSpecification
+MeetingServicing 0..1 RelatedServicing -- InstructionForMeeting * MeetingInstruction
+InstructionForMeeting 0..1 RelatedMeetingInstruction -- ProxyAppointment - ProxyAppointment
+InstructionForMeeting 0..1 RelatedMeetingInstruction -- SecuritiesAccount 1 SafekeepingAccount
+InstructionForMeeting 0..1 RelatedMeeting -- MeetingAttendance * MeetingAttendance
+InstructionForMeeting 0..1 MeetingInstruction -- VoteInstructionRequest * VoteInstruction
+ProxyAppointment 0..1 RelatedProxyAppointment -- VoteInstructionRequest * Vote
+SecuritiesAccount 0..1 SecuritiesAccount -- SecuritiesBalance * SecuritiesBalance
+MeetingAttendance 0..1 MeetingAttendance -- AttendanceCard - AttendanceCard
+AttendanceCard 0..1 DeliveredAttendanceCard -- ContactPoint * DeliveryPlace
+VoteInstructionRequest 0..1 VoteRequest -- Vote 0..1 VotePerResolution
+Vote 1 CastVotes -- Resolution * Resolution
+! The VoteInstructionRequest can be reached from both InstructionForMeeting and ProxyAppointment. The picture does not show a multiplicity at the ProxyAppointment end towards InstructionForMeeting.
+
+[Result--1]
++ MeetingServicing Meeting MeetingStatus MeetingStatusReason MeetingResultDissemination VoteResult Vote Resolution MeetingParticipation
+MeetingServicing - MeetingServicing -- Meeting - MeetingSpecification
+MeetingServicing 0..1 RelatedServicing -- MeetingResultDissemination * MeetingResultDissemination
+MeetingResultDissemination 0..1 VoteDissemination -- VoteResult * VoteResult
+VoteResult 0..1 Result -- Vote * Vote
+Vote 1 CastVotes -- Resolution * Resolution
+Meeting - Meeting -- Resolution - AgendaItem
+Meeting - Meeting -- MeetingParticipation - Participation
+Meeting - Meeting -- MeetingStatus - Status
+MeetingStatus 0..1 MeetingStatus -- MeetingStatusReason * Reason
+! The relationship names for MeetingServicing and MeetingResultDissemination appear at opposite ends compared with the Servicing view.
+
+[Parties--1]
++ MeetingPartyRole ProxyAssignerRole RegistrationBeneficiary MeetingInitiatorRole RightsHolder AssignedProxyRole VotingPartyRole MeetingAttendeeRole
+ProxyAssignerRole < MeetingPartyRole
+RegistrationBeneficiary < MeetingPartyRole
+MeetingInitiatorRole < MeetingPartyRole
+RightsHolder < MeetingPartyRole
+AssignedProxyRole < MeetingPartyRole
+VotingPartyRole < MeetingPartyRole
+MeetingAttendeeRole < MeetingPartyRole

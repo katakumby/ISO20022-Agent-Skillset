@@ -1,0 +1,172 @@
+sha256 7aabd2e51ab81897c0c4aeea773274ebdd8cb6a7a1ffa544be3de5f11d7d0ed7
+[Option--1]
++ TreasuryTrade CurrencyOption ForeignExchangeTrade PremiumCalculation OptionDefinition PaymentObligation CurrencyExchange
+CurrencyOption < TreasuryTrade
+ForeignExchangeTrade < TreasuryTrade
+CurrencyOption 0..1 RelatedOption -- ForeignExchangeTrade * ExercisedOption
+CurrencyOption 0..1 Option -- PremiumCalculation 1 PremiumCalculation
+CurrencyOption * CurrencyOption -- OptionDefinition * OptionDefinition
+CurrencyOption 0..1 PaymentSourceCurrencyOption -- PaymentObligation * PremiumSettlement
+ForeignExchangeTrade 0..1 CurrencyExchangeForForeignExchangeTrade -- CurrencyExchange 1 AgreedRate
+
+[NDF--1]
++ TreasuryTrade ForeignExchangeTrade CurrencyExchange NonDeliverableTrade FixingCondition
+ForeignExchangeTrade < TreasuryTrade
+NonDeliverableTrade < ForeignExchangeTrade
+ForeignExchangeTrade 0..1 CurrencyExchangeForForeignExchangeTrade -- CurrencyExchange 1 AgreedRate
+ForeignExchangeTrade * ClosingLeg -- NonDeliverableTrade 0..1 ClosingLegRelatedNonDeliverableTrade
+ForeignExchangeTrade * OpeningLeg -- NonDeliverableTrade 0..1 OpeningLegRelatedNonDeliverableTrade
+CurrencyExchange 0..1 FixingRate -- FixingCondition * FixingConditions
+NonDeliverableTrade 0..1 NonDeliverableTrade -- FixingCondition 1 FixingConditions
+! The red ClosingLeg and green OpeningLeg associations are distinct from the central generalization arrow.
+
+[Parties--1]
++ Role InformationPartyRole TradePartyRole SystemPartyRole System SettlementPartyRole QuotingInstitution TreasuryTradePartyRole ThirdPartyRole SystemMemberRole TreasurySettlementSystem TreasuryTradingParty InvestmentFund TreasurySettlementPartyRole TradingBranch TreasurySettlementSystemRole
+InformationPartyRole < Role
+TradePartyRole < Role
+SystemPartyRole < Role
+SettlementPartyRole < Role
+QuotingInstitution < InformationPartyRole
+TreasuryTradePartyRole < TradePartyRole
+ThirdPartyRole < SystemPartyRole
+SystemMemberRole < SystemPartyRole
+TreasurySettlementSystem < System
+TreasuryTradingParty < TreasuryTradePartyRole
+TreasurySettlementPartyRole < SettlementPartyRole
+TradingBranch < TreasuryTradingParty
+TreasurySettlementSystemRole < TreasurySettlementPartyRole
+SystemPartyRole * PartyRole -- System 1..* RelatedSystem
+TreasuryTradingParty 1 TreasuryTradingParty -- InvestmentFund * InvestmentFund
+TreasurySettlementSystem * System -- TreasurySettlementSystemRole 0..1 SystemRole
+! The TreasuryTradingParty end of the InvestmentFund association has a minus sign.
+
+[FXTrade--1]
++ Agreement MasterAgreement Trade TradeIdentification TreasuryTrade ForeignExchangeTrade ForeignExchangeSwap PaymentObligation CurrencyExchange
+MasterAgreement < Agreement
+TreasuryTrade < Trade
+ForeignExchangeTrade < TreasuryTrade
+ForeignExchangeSwap < TreasuryTrade
+MasterAgreement 0..1 GoverningDocument -- Trade * GovernedTrades
+Trade 0..1 Trade -- TradeIdentification * TradeRelatedIdentifications
+ForeignExchangeTrade 2 SwapLeg -- ForeignExchangeSwap 0..1 RelatedSwap
+ForeignExchangeTrade 0..1 ExchangeRateInformation -- PaymentObligation * ResultingSettlement
+ForeignExchangeTrade 0..1 CurrencyExchangeForForeignExchangeTrade -- CurrencyExchange 1 AgreedRate
+! The Trade end of the TradeIdentification association has a minus sign. The number 2 appears at SwapLeg, while ResultingSettlement carries an asterisk.
+
+[FX PostTrade--1]
++ FinancialTransaction Trade TradeIdentification ClearingBrokerIdentification RegulatoryReport ReportingPartyRole Obligation TreasuryTrade LiquidityManagementLimit FixingCondition PaymentObligation ForeignExchangeTrade CurrencyExchange CashEntry Payment PaymentPartyRole CashAccount CashBalance
+TreasuryTrade < Trade
+ForeignExchangeTrade < TreasuryTrade
+PaymentObligation < Obligation
+FinancialTransaction - FinancialTransaction -- Trade - Trade
+Trade - Trade -- TradeIdentification - TradeRelatedIdentifications
+TradeIdentification - RelatedTradeIdentification -- ClearingBrokerIdentification - ClearingBrokerIdentification
+FinancialTransaction - ReportedTransaction -- RegulatoryReport - RegulatoryReport
+RegulatoryReport - RegulatoryReport -- ReportingPartyRole - ReportingPartyRole
+Trade - Trade -- Obligation - Obligation
+PaymentObligation - ResultingSettlement -- ForeignExchangeTrade - ExchangeRateInformation
+ForeignExchangeTrade - CurrencyExchangeForForeignExchangeTrade -- CurrencyExchange - AgreedRate
+LiquidityManagementLimit - RelatedLimitManagement -- CurrencyExchange - CurrencyExchange
+FixingCondition - FixingConditions -- CurrencyExchange - FixingRate
+CurrencyExchange - CurrencyExchange -- CashEntry - CurrencyExchangeForCashEntry
+PaymentObligation - PaymentObligation -- Payment - PaymentOffset
+Payment - Payment -- PaymentPartyRole - PartyRole
+Payment - Payment -- CashAccount - Account
+PaymentPartyRole - PaymentPartyRole -- CashAccount - CashAccount
+CashEntry - CashEntry -- CashAccount - CashAccount
+CashAccount - CashAccount -- CashBalance - CashBalance
+! This view omits multiplicities. Minus signs mark both ends between FinancialTransaction and Trade, the Trade end at TradeIdentification, RelatedTradeIdentification, ReportedTransaction, RegulatoryReport at ReportingPartyRole, RelatedLimitManagement and both ends between Payment and CashAccount.
+
+[FX PostTrade Confirmation--1]
++ Trade TradePartyRole Account AccountStatus TreasuryTradePartyRole Scheme DateTimePeriod AccountPartyRole TradeIdentification TreasuryTradeSettlementStatus TreasuryTrade InformationPartyRole GenericIdentification AccountIdentification SecuritiesTradeIdentification IdentificationIssuerRole SchemeOwner CurrencyExchange ForeignExchangeTrade SecuritiesSettlement SecuritiesTradeExecution SecuritiesTrade SecuritiesQuantity SecuritiesPricing
+TreasuryTrade < Trade
+TreasuryTradePartyRole < TradePartyRole
+SecuritiesTradeIdentification < TradeIdentification
+IdentificationIssuerRole < InformationPartyRole
+SchemeOwner < InformationPartyRole
+ForeignExchangeTrade < TreasuryTrade
+Trade - - -- TradeIdentification - -
+TradePartyRole - - -- Account - -
+Account - - -- AccountStatus - -
+Account - - -- AccountPartyRole - -
+Account - - -- AccountIdentification - -
+Account - - -- DateTimePeriod - ReportedPeriod
+Scheme - AssessmentValidityScheme -- DateTimePeriod - ?
+Scheme - - -- InformationPartyRole - -
+Scheme - - -- GenericIdentification - -
+TreasuryTradePartyRole - - -- TreasuryTrade - -
+TreasuryTradeSettlementStatus - - -- TreasuryTrade - -
+TreasuryTrade - - -- InformationPartyRole - -
+InformationPartyRole - - -- GenericIdentification - -
+GenericIdentification - - -- AccountIdentification - -
+CurrencyExchange - AgreedRate -- ForeignExchangeTrade - CurrencyExchangeForForeignExchangeTrade
+ForeignExchangeTrade - CurrencyExchangeForSecuritiesSettlement -- SecuritiesSettlement - -
+SecuritiesSettlement - - -- SecuritiesTradeExecution - -
+SecuritiesTradeExecution - TradingExecution -- SecuritiesTrade - RelatedTrade
+SecuritiesTrade - - -- SecuritiesTradeIdentification - -
+SecuritiesTradeExecution - - -- SecuritiesQuantity - ExecutedTradeQuantity
+SecuritiesTradeExecution - - -- SecuritiesPricing - DealPrice
+SecuritiesTrade - - -- SecuritiesQuantity - TradeQuantity
+SecuritiesTrade - - -- SecuritiesPricing - TradePrice
+! No multiplicities are shown. The detached minus-prefixed AssessmentValidityPeriod label above DateTimePeriod has unclear placement. The DealPrice label has a minus sign. CurrencyExchangeForSecuritiesSettlement is offset below ForeignExchangeTrade.
+! Scheme, DateTimePeriod and GenericIdentification show package DICO_BusinessComponentsDataTypes. The other boxes show DICO_BusinessComponents.
+
+[FX Post Trade Capture--1]
++ RateAndAmount DateTimePeriod TradePartyRole Account AccountIdentification YieldCalculation SecuritiesQuantity TradeIdentification Trade Settlement SecuritiesPricing SecuritiesTrade SecuritiesTradeIdentification TreasuryTrade TreasuryTradeSettlementStatus SecuritiesTradeStatus SecuritiesOrder ForeignExchangeTrade CurrencyExchange SecuritiesOrderStatus
+SecuritiesTradeIdentification < TradeIdentification
+TreasuryTrade < Trade
+ForeignExchangeTrade < TreasuryTrade
+RateAndAmount - YieldRange -- YieldCalculation - -
+DateTimePeriod - ValuePeriod -- YieldCalculation - -
+YieldCalculation - - -- SecuritiesPricing - RedemptionPrice
+SecuritiesPricing - TradePrice -- SecuritiesTrade - -
+SecuritiesQuantity - TradeQuantity -- SecuritiesTrade - -
+SecuritiesTradeStatus - - -- SecuritiesTrade - -
+SecuritiesTrade - OrderExecution -- SecuritiesOrder - RelatedOrder
+SecuritiesOrder - - -- SecuritiesOrderStatus - -
+SecuritiesTrade - IdentifiedTrade -- SecuritiesTradeIdentification - -
+TradeIdentification - - -- Trade - -
+Trade - - -- TradePartyRole - -
+Trade - - -- Settlement - -
+TradePartyRole - - -- Account - -
+Account - - -- AccountIdentification - -
+Account - ReportedAccount -- CurrencyExchange - -
+TreasuryTrade - - -- TreasuryTradeSettlementStatus - -
+ForeignExchangeTrade - CurrencyExchangeForForeignExchangeTrade -- CurrencyExchange - AgreedRate
+! The source omits multiplicities and marks YieldRange, ValuePeriod, IdentifiedTrade and ReportedAccount with minus signs. RateAndAmount and DateTimePeriod show package DICO_BusinessComponentsDataTypes.
+
+[Netting--1]
++ System SystemEventInformation SystemPartyRole ClearingSystem Clearing Agreement RegulatoryReport ReportingPartyRole ClearingBrokerIdentification MasterAgreement Obligation SystemMemberRole CashClearingSystem SecuritiesClearing Netting FinancialTransaction TradeIdentification Trade TradePartyRole Account ClearingMemberRole TreasuryTradeSettlementStatus TreasuryTrade TreasuryTradePartyRole TradeRegulator FixingCondition ForeignExchangeTrade CurrencyExchange
+ClearingSystem < System
+SystemMemberRole < SystemPartyRole
+CashClearingSystem < ClearingSystem
+SecuritiesClearing < Clearing
+MasterAgreement < Agreement
+TreasuryTrade < Trade
+TreasuryTradePartyRole < TradePartyRole
+TradeRegulator < TradePartyRole
+ForeignExchangeTrade < TreasuryTrade
+Trade - - -- System - -
+System - - -- SystemEventInformation - Event
+System - RelatedSystem -- SystemPartyRole - PartyRole
+System - - -- Account - -
+ClearingSystem - - -- Clearing - -
+SecuritiesClearing - RelatedSecuritiesClearingProcess -- Netting - -
+RegulatoryReport - - -- ReportingPartyRole - -
+RegulatoryReport - - -- FinancialTransaction - ReportedTransaction
+FinancialTransaction - - -- Trade - -
+ClearingBrokerIdentification - ClearingBrokerIdentification -- TradeIdentification - RelatedTradeIdentification
+TradeIdentification - - -- Trade - -
+MasterAgreement - GoverningDocument -- Trade - GovernedTrades
+Obligation - - -- Trade - -
+Trade - - -- TradePartyRole - -
+TradePartyRole - - -- Account - -
+SystemMemberRole - SystemMember -- Account - -
+Account - DefaultFundAccount -- ClearingMemberRole - DefaultFundAccountOwner
+Account - ReportedAccount -- CurrencyExchange - -
+TreasuryTradeSettlementStatus - - -- TreasuryTrade - -
+TreasuryTrade - - -- TreasuryTradePartyRole - PartyRole
+ForeignExchangeTrade - CurrencyExchangeForForeignExchangeTrade -- CurrencyExchange - AgreedRate
+FixingCondition - FixingRate -- CurrencyExchange - -
+! The diagram omits multiplicities. ReportedTransaction, RelatedTradeIdentification, SystemMember and ReportedAccount have minus signs. FixingRate is printed beside FixingCondition in this view. The FX PostTrade view places that label beside CurrencyExchange.
+! SystemEventInformation shows package DICO_BusinessComponentsDataTypes. The view links Netting to SecuritiesClearing and shows an indirect connection to System via Clearing and ClearingSystem.

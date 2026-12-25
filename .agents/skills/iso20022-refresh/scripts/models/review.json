@@ -1,0 +1,565 @@
+{
+  "renderer": "Mermaid 12.3.0",
+  "bundle_sha256": "336df803d87a38b70a01e736e666c8f7601d2ce42f5e47c8fafe5d721074b9a3",
+  "browser": "159.0.8154.113",
+  "pictures": {
+    "Payments/Flow--1": {
+      "image_sha256": "f882596e5454aa63cddc843d2e046e8c4d56ec7cc5f7310c10eb4d8740c5e52b",
+      "transcription_sha256": "3cf5bb52aa147875cc047cdc3a25d0eb6e9e70a2285da6776c8c58073d68ba7b",
+      "mermaid_sha256": "a83eb9d10db8f8b79fe4337d4984c219c8eb1fa670eb9ff8947b9a57befe759e",
+      "nodes": 20,
+      "edges": 24,
+      "svg_sha256": "c778e5088196919392c860439c7b8f7bd1c07b8582f5e7ee219bf4256a9fc34a",
+      "observation": "Compared the five IndividualPayment children and three CreditInstrument children. The three BookEntry edges run close together. Role pairing is uncertain in the source."
+    },
+    "Payments/Obligation--1": {
+      "image_sha256": "c79c56d5dc4a31c867b462da829ffdabca18dcf39d12e584ea8381f34f06d0bb",
+      "transcription_sha256": "4d8de52f776db4cef39d0e0a087538edcc375440961955d672cb8f65505f72a8",
+      "mermaid_sha256": "16be392b708188c2932a4b74efeecc06107f2397b1c74b918c9e35567bd141de",
+      "nodes": 7,
+      "edges": 6,
+      "svg_sha256": "e4469416e8264ce3871816c11acdb6f3e5b237e52b836feaaa7a1556980af1db",
+      "observation": "Compared all five neighbors of PaymentObligation and the additional PaymentTerms to DateTimePeriod association."
+    },
+    "Payments/Payment--1": {
+      "image_sha256": "3928087cb4d96f1fc9fcd9db5dd186151e3c81943d3f66eac2033d3bfc61abc8",
+      "transcription_sha256": "24a6f2515d9c64c6f25f6814b63eb438c8447ffd17696654a36a744f3ae97625",
+      "mermaid_sha256": "5280b6a927b3473a208b26618f350751a1c7be5b6bf070c34a8eb647de778f1d",
+      "nodes": 10,
+      "edges": 10,
+      "svg_sha256": "c8cda0fdd6e68a7c930ecf66b4ec69af0ac33bf60daf93e57a97f2a4d2d9d12c",
+      "observation": "Compared the currency and FX connections, PaymentExecution and the lower branches of Payment. Read crowded end labels in the table."
+    },
+    "Payments/PaymentParties--1": {
+      "image_sha256": "0e23187b5aee65082979015d35541675b3a1b1a895f023b739b4a584c47a1c82",
+      "transcription_sha256": "caf08badf39a41eefced1e99e31db3ad494575889d24ed199aceb5b400cb2875",
+      "mermaid_sha256": "5662737390ecd1ab88189655c205841412cf6ce732f4d2bcddcb6d6f1a52ee03",
+      "nodes": 21,
+      "edges": 20,
+      "svg_sha256": "87e3e50acc7114eeee4e88ab17a8f72f26b8e7baad75aae65f1640dee39e9533",
+      "observation": "Compared the three Role branches, the nine direct PaymentPartyRole children, the ultimate parties and the system association. The wide reconstruction separates crossing branches."
+    },
+    "Payments/Execution--1": {
+      "image_sha256": "93884a9b5f0a8680d6f6affb15d111e009e3a26f732d9430b75d570bcdd91bdc",
+      "transcription_sha256": "d97e5417ca734288ee113d7ed5f98b6039806084f0a0352db73b6952efcd3f5d",
+      "mermaid_sha256": "e139b9cf8cbe0aaecfa463a164744f427a02c7dd0d8e980cad7b17f063013446",
+      "nodes": 9,
+      "edges": 9,
+      "svg_sha256": "8e53aa6db46673c32a1b4430ef23bb58b56e95481dbfb5fe6e10c8947b42c84e",
+      "observation": "The source joins two branches at one triangle pointing to PaymentExecution. The rendering draws two triangles and a separate Previous / Next link. A5 marks the obscured multiplicity with a question mark. See the table for role placement."
+    },
+    "Payments/CreditInstrument--1": {
+      "image_sha256": "4e7a59a0128853cd0a3f17f4b287f04e7f8afa30475f60ec56958e1f74ee11ca",
+      "transcription_sha256": "341d792382e0322ed2956f79c2856404d607acf3eedec0dd8bbf8fca86f41a70",
+      "mermaid_sha256": "79046702cb93014441ebbbdcf265a5657662c622a4d26c10e77122891b02b0db",
+      "nodes": 11,
+      "edges": 10,
+      "svg_sha256": "196e2c7e1c252df0acd76185d705c7543c79ed55eb45fe91dcd243a71280d1d2",
+      "observation": "Compared the three credit methods, ChequeIssue branch and three ChequePartyRole subtypes."
+    },
+    "Payments/Bank Services Billing--1": {
+      "image_sha256": "934f7442b074bbfadcdeb7362c1317632d856d9ade5cfc0be7b3ba8f6fcb4d1b",
+      "transcription_sha256": "36a84d097ce65796b1855bba3713c766983e5ff941cd9b184cbca772296df9da",
+      "mermaid_sha256": "d31b85670a1e29e9f48156e70b02884b323a58ac65153220dbf869c12f0a491e",
+      "nodes": 17,
+      "edges": 20,
+      "svg_sha256": "b3005a7b46dffb4894db0d43583ef18037e3b3dc56691a60dee9736858bef960",
+      "observation": "Checked account and service hierarchies, the Entry and Balance branches and absence of multiplicity labels."
+    },
+    "ExceptionsAndInvestigations/Case--1": {
+      "image_sha256": "c0b1411fc9453e95a735073643513af469391c44960ebb42b9a7a9ab0e95fab6",
+      "transcription_sha256": "1dc2058c4fbcfe11c81d01d029229b4b12d370a036c61636046b1f8971bfa781",
+      "mermaid_sha256": "f50f774587dea6cfab213dde6e45a2a4a155d14a69ca38a8d92270916c96b930",
+      "nodes": 12,
+      "edges": 13,
+      "svg_sha256": "df54a17c3bb3c3341eb59d63245851f09c8b40ddca6afb6f89c3720f895a6690",
+      "observation": "Checked party subtypes, case loop and four PaymentInvestigationCase branches. Some source labels converge at the latter."
+    },
+    "ExceptionsAndInvestigations/Resolution--1": {
+      "image_sha256": "206814dfdd86d529c8ecf4f8b9e54173bdcd5c24f31d305ef565255626362514",
+      "transcription_sha256": "9359512a8eb62f664f3d3bad70cf41c450600498348f530b628f5d24831515fe",
+      "mermaid_sha256": "230eeaa7df4594629238dfcbd2e25ee777c74b669295dc982763025af62797ed",
+      "nodes": 12,
+      "edges": 15,
+      "svg_sha256": "143d401c974166a9f9dadc073365db78ef0ee4ea4aa0f1db9b1eb2b820f0f6ea",
+      "observation": "Compared the three resolution types, case loop, correction branches and debit authorization link. Check the original near the case node for overlapping labels."
+    },
+    "CommercialTrade/PurchaseOrder--1": {
+      "image_sha256": "c25cad1449927c686ff8d4c3fc0912f8280179d9e04cd0644a0292d2ea9e0273",
+      "transcription_sha256": "9040370906b6a2c949cce23e3d86266a29e8bc59ca318874b9af009a3f160b39",
+      "mermaid_sha256": "7ae854f8290bae30086f3ba49bbde9ab648e9eb0882321b3d73faa38e62e7eb1",
+      "nodes": 12,
+      "edges": 14,
+      "svg_sha256": "a48fb34b69e1d93bee69838e4fa9bc4ce2df35161faa1cc0e312fc318f0dba9a",
+      "observation": "Verified Goods and Service triangles point to Product and A3–A5 remain distinct price links. Multiplicities crowd the Product and Price junctions. Use the association table for individual ends."
+    },
+    "CommercialTrade/Obligations--1": {
+      "image_sha256": "661013fdf4d6ca06209083bd716b48060162b17f8105d4fc41cf8669a39f2ab8",
+      "transcription_sha256": "e6db7733d11eb3f1673872e33cbe8691b5e7e56e2d6edeb695f90bc71a0baf7f",
+      "mermaid_sha256": "0fd52c10c26212447ace4b201197a6afd0d08964fa42a3d82461fbd9de013522",
+      "nodes": 11,
+      "edges": 17,
+      "svg_sha256": "5e31f09e072e8e6cacd4d86cda4810bea192c96103fb1230d056d9ef886c24f0",
+      "observation": "Checked both pairs of obligation and fulfilment subtypes, A7 to ProductDelivery and A8 to Payment. Source note A36 appears to reverse the pairings. Source labels overlap at CommercialTrade."
+    },
+    "CommercialTrade/Transport--1": {
+      "image_sha256": "cdda47032ef6635ee87413de4f0adda35503cd9d54969243738de11a1b012d9f",
+      "transcription_sha256": "0446caf4e787afe75cdf2823b2068c898a0f58e341061adb9c2a0743f859add0",
+      "mermaid_sha256": "d2a9fab0f4c6833255cb64996a9bef3166add6aa7639aee84f3ef318c46a9db0",
+      "nodes": 13,
+      "edges": 15,
+      "svg_sha256": "36d886df604fa2ca7ed0db72c54ac55dbb5f1fc4c46aa9af790ad42adc97786e",
+      "observation": "Checked the four Transport subtypes, Goods inheritance and separate A8 and A9 location paths. The unresolved A5 multiplicity appears as a question mark. Labels crowd the Transport junction."
+    },
+    "CommercialTrade/Invoice--1": {
+      "image_sha256": "c459c527cf4a66cbf94274540d910c93085ae59faebf0d96ffd2fe46bb1bd712",
+      "transcription_sha256": "e4ec9c54ea9c84df102f54ac2f79360f55176d9fae309c8711570facbd7a62ae",
+      "mermaid_sha256": "e5d7ab83ea7502e8a90632fda5e679dae2aa5595da05a798ebd5f02d9224812c",
+      "nodes": 7,
+      "edges": 12,
+      "svg_sha256": "1a3d9d18c9d693b2d409466fbb9e1351a77f59d45a5124709163318fd3a57ff3",
+      "observation": "Traced both Adjustment specializations, three price lines and three LineItem to Charges lines. Closely spaced cardinalities require the table and source caveat. Tax only appears in the notes."
+    },
+    "CommercialTrade/InvoiceFinancing--1": {
+      "image_sha256": "8a764861a8e5d462d29add876741b9dd164101c95c1be617e8644b4d6541c2b4",
+      "transcription_sha256": "cb00bf241e43307dfe999daa0f4cdb2211922a6fe7b814d25d2ce43a509e8ca9",
+      "mermaid_sha256": "af89caaafe778539cbe8ae6142cd4da922aab4a796a22f52bc080cc60074f4ee",
+      "nodes": 12,
+      "edges": 13,
+      "svg_sha256": "f043a8cf9b7494c6c48360f8d90fcf623236f45e6fe268b36893e1c691f234b4",
+      "observation": "Verified the Document chain, both Agreement children, Instalment inheritance and A4–A8 endpoints. The original AssociatedDocument asterisk sits on the FinancialDocument border."
+    },
+    "CommercialTrade/DocumentParties--1": {
+      "image_sha256": "fff5a389bf83fa5143a6215e3d54e575b97e8c4a537753299815d2be1d2d7f29",
+      "transcription_sha256": "705df01e6cda534480353eaf6c5f507528d4af2409340f3f07e016af63c2c884",
+      "mermaid_sha256": "af89caaafe778539cbe8ae6142cd4da922aab4a796a22f52bc080cc60074f4ee",
+      "nodes": 12,
+      "edges": 13,
+      "svg_sha256": "f043a8cf9b7494c6c48360f8d90fcf623236f45e6fe268b36893e1c691f234b4",
+      "observation": "Compared the shared InvoiceFinancing render with the DocumentParties transcription. Inheritance and numbered topology agree. The additional roles on A5–A7 depend on this sheet’s association table and have crowded source labels."
+    },
+    "CommercialTrade/CommercialTradeParties--1": {
+      "image_sha256": "4d42cb592af6e123f94a7971ea575eb3f57ce178215acc44efbfb7f3dda8fa11",
+      "transcription_sha256": "5b7cf1c92be3a392350c9a529a86634cc93944d6cb44b5ae1dcd9a651aa987a8",
+      "mermaid_sha256": "1a185ffaebc832a39a752763716fd127b863b34576f7cb89d9e679c4d64d20d2",
+      "nodes": 30,
+      "edges": 30,
+      "svg_sha256": "200f4ebc3ff516546700a63e502b6d0e67d2223172b4514c78808dcc9b4caca8",
+      "observation": "Traced the five Role branches, transport subtypes, CommercialTradePartyRole children and MatchingSystem parent. Several arrowheads converge tightly. The displaced PartyRole label on A3 remains uncertain."
+    },
+    "CommercialTrade/InvoiceTaxReport--1": {
+      "image_sha256": "df23fb48c4dd2d22136e5bcb66c128f9b885354b8433baab0314f3352ff06b86",
+      "transcription_sha256": "a7a6cd1d7c82e828810d2fb4278150bd54c29197cb7af23e9ca8d2f4dbbf62b8",
+      "mermaid_sha256": "ad4923ca5a8bd5d8297b0bd6d4f9b4a47e7b4ceedb804d9ac7ddf021ed075f0e",
+      "nodes": 13,
+      "edges": 14,
+      "svg_sha256": "6d2392a5f7858f09b6ec81303094d78c9867bb38ed18491bec04fd0ea3cd1241",
+      "observation": "Checked CommercialTrade and party generalizations, the settlement path to Payment and the Tax links via A7 and A9. No multiplicities are shown. RelatedPaymentSettlement overlaps the source connector."
+    },
+    "Funds/FundAndFundClass--1": {
+      "image_sha256": "e9688ed320c7b3954ad31a17f30b502caa2d50fe04795a01105868c771af4236",
+      "transcription_sha256": "9d20ff5d3523ff555e685c0fc06ec62e437a0a52bb6d6ce161397601f473267f",
+      "mermaid_sha256": "9d838149b99617410604350c7b66a420d25393fa99a599280c176557f11fbf9e",
+      "nodes": 9,
+      "edges": 9,
+      "svg_sha256": "2c8ab7d1a191f39c7d0a5df93d6031a697d393ffd00863c22b9cc60b27eb7750",
+      "observation": "Verified the arrow from InvestmentFundClass into Security and the two TimeFrame connectors A7 and A8. A4 has a partly obscured source role. Multiplicities remain unspecified."
+    },
+    "Funds/Order--1": {
+      "image_sha256": "ababcaf7202c0e8527ed3e71d648d33750d591123261b0fb6b5a5287c9b10c1a",
+      "transcription_sha256": "c093a540a588d323520569a7572b6031869660417ed4d6682c0a06590636812b",
+      "mermaid_sha256": "1214d92264d7f8387292803480795bfba8a1915a52fcfa6ded0b2936c31b3e40",
+      "nodes": 22,
+      "edges": 26,
+      "svg_sha256": "512f52e56a1f28153a1594aab549229bf3e976ad50851037f09e641c35672187",
+      "observation": "Compared both order and execution hierarchies. Checked that switch leg associations A11–A14 stay separate from the arrows to their respective redemption and subscription parents."
+    },
+    "Funds/Account--1": {
+      "image_sha256": "90f7ef3e23a8279434c48806968f4054ec4a4a9f601fca33baf27812dfc07de7",
+      "transcription_sha256": "f6fc6685bd5200f4e2c9311ecaef2c11d0b4712578adc5789e7babc838c153b0",
+      "mermaid_sha256": "050cbf670556fce4fa08c8db3c921ed9f0e0d8351ddc2c95df5e3291f2e7818c",
+      "nodes": 15,
+      "edges": 19,
+      "svg_sha256": "874e7ae590652bc528e95f359dbe3df5f96c4da23798cbee60532bb7aa5e6f96",
+      "observation": "Traced the account, service and contract specializations and both tax-status links A13 and A14. The reconstruction omits the unexplained red outline of CRSStatus."
+    },
+    "Funds/NAV--1": {
+      "image_sha256": "19ea201e2fb8425391f65adea6e8bb6b93ed760f9a3136838d6e51619d20f97e",
+      "transcription_sha256": "83b4bdb945f11f4a210769008a737a057940adb7fcc6aa99998d611fcd8421d4",
+      "mermaid_sha256": "7e26c038d781532fdc2b504231fce75a01d5adc067de3069092145348dc66053",
+      "nodes": 6,
+      "edges": 6,
+      "svg_sha256": "f458070ace7347376e27bbc03d919617225580e15f127acab559237b065fd04e",
+      "observation": "Checked InvestmentFundClass specialization of Security, the two pricing links and the different multiplicities on A4 to InvestmentFundClass and A5 to PerformanceFactors."
+    },
+    "Funds/Parties--1": {
+      "image_sha256": "5c6ba891b2ade4dc54b6c3aaf2b174eb5bf7082d1c41e1eef7ffd7183c26defd",
+      "transcription_sha256": "5567b44c7c2802c7843a3dbf69a3b20f1f9ccc2c007c9df4ebfb752691600866",
+      "mermaid_sha256": "2330e91134683fbb7df31b58cba90f63420937d71eabaed25c4bb0f9bd7eb05d",
+      "nodes": 19,
+      "edges": 18,
+      "svg_sha256": "d5607dd7d9030e74bcea070ff1f1346c2d37b6cc8916bcfbc5feded7c80b078d",
+      "observation": "Compared both branches under Role, FundPromoter under FundManagerRole and the two distinct administrator roles. A1 connects AccountPartyRole with Account."
+    },
+    "CorporateAction/EventsAndOptions--1": {
+      "image_sha256": "ded321a2baf0ee6a6b0cb631f67a745a52b944e5ad0b8c9f4d40b697f208e833",
+      "transcription_sha256": "a75dbefac9ce78e7d18b06e0c5814ebea513015d9f52210f5a59a23a8c1b7ae8",
+      "mermaid_sha256": "12c1b1da477cc7c9659431cb559494a3f3858ad0102b77fe2fe31208f91f9ccf",
+      "nodes": 8,
+      "edges": 7,
+      "svg_sha256": "f81d61a8dff29f7f8bbe7f4b6513af001c5ea6125d6a6d30cc761d94eaaa47aa",
+      "observation": "Checked that the Mandatory and Voluntary arrows point to CorporateActionEvent and Choice points to Mandatory. A4 reaches CorporateActionOption and A2 and A3 distinguish Security from Organisation."
+    },
+    "CorporateAction/EventParameters--1": {
+      "image_sha256": "60712e22d89b39fa11270b4f895f7042eb36ea44ceb52a471c65c30d9811e95c",
+      "transcription_sha256": "8f965e0d2974e4263ae2a2c09e466f963f10c08f64aed6e03226c9debcb18885",
+      "mermaid_sha256": "00a55709ceb240d967b6580624878b5a24caa3ae441d83dcbcaf3f6acfcce072",
+      "nodes": 18,
+      "edges": 21,
+      "svg_sha256": "841e80d78b43c61ff16b3381aae22139b3009d1b3911cd97dc5170d57589873b",
+      "observation": "Traced the event branches and three separate SecuritiesQuantity edges A10–A12. The event-end multiplicities crowd together at preview size. A20 and A21 retain uncertain ends from the source."
+    },
+    "CorporateAction/Deadlines--1": {
+      "image_sha256": "293fb8c9895f0fb2cc80bd96404a269bc252d3e11d5271cb0bffa5125ef5ce80",
+      "transcription_sha256": "b629d8e22a33cd725dc8c5aed8fbc37dafb8914f1ab36a01900081857541ad61",
+      "mermaid_sha256": "a000b19b4e4ad662aa3148d0e6c7478cc6fc8db2ee59b27041f2d183baa43163",
+      "nodes": 6,
+      "edges": 5,
+      "svg_sha256": "12170d1523d62d1ada81107f2b0cd6c5efbdc6ac7a2b2dba627cfd52d648316e",
+      "observation": "Checked all four subtype arrows into Deadline and the separate A1 association to CorporateActionEvent with 0..1 at each end."
+    },
+    "CorporateAction/ProceedsDefinition--1": {
+      "image_sha256": "992c6f218e879928dd51ccbb3dd30af1e073abe3e12c592740bde83b3720695b",
+      "transcription_sha256": "aae64f2604ed9c2177fd34026e9928babea35978629463c0025361029ee009ce",
+      "mermaid_sha256": "0be3aad73be22cd39ba098595397e5bfbd02d86bfb4bbc1aa0d000796daf2c5c",
+      "nodes": 6,
+      "edges": 5,
+      "svg_sha256": "cdf26d97848f49cf09a9c7ad0fd7ad149a5732ea3c8ef4d804879a831e0faf77",
+      "observation": "Verified both arrows into ProceedsDefinition. A2 and A3 link Dividend and Interest to CashProceedsDefinition only, with a star at each end."
+    },
+    "CorporateAction/Entitlement--1": {
+      "image_sha256": "90a415c868b9c46185fd8418884a5ee1115877cf55c3b77138f6178472f22ad9",
+      "transcription_sha256": "4462eee58fccfb828436c537bcb6807c9a7fe3cb3603c8b3c5ca7befea88c971",
+      "mermaid_sha256": "b76f7467bed3441cd0a8e47a11c4af304b4f4b3f1b5dce749be268ab3986a8e5",
+      "nodes": 13,
+      "edges": 18,
+      "svg_sha256": "1cdc239623dc71b06f95f47c14185f9195b818eb176eb631f50ebfcde416ed60",
+      "observation": "Checked both entitlement subtype arrows and all three balance connectors A14–A16. A12 retains the unknown SecuritiesEntry multiplicity. A7 requires the worksheet-specific role labels."
+    },
+    "CorporateAction/Servicing--1": {
+      "image_sha256": "87a0f6181827bb4efecee97ea2254a855a731933660ff4c400e9403a50bedfa9",
+      "transcription_sha256": "08c23c308903d36c12c98406bd3404a2bb3c3eb41c041ff4403e33f2d46e266e",
+      "mermaid_sha256": "adb4a006381d8176fa2b717b07ec28661addcaec2a60ed6c9162b65e90959061",
+      "nodes": 20,
+      "edges": 21,
+      "svg_sha256": "2a3199137a76d32f167ab9bb6a7c1b1e99c21e8caafb8cf4f6d854f37b712600",
+      "observation": "Compared event and proceeds branches, A4 option servicing and A13–A15 delivery links. The source truncates its second entitlement subtype. Only the cash subtype is drawn here, and the note preserves the unresolved branch."
+    },
+    "CorporateAction/ElectionAndDistribution--1": {
+      "image_sha256": "50b806002c346f9b145b32e877a76c5268b7d8a3de3430df7be4d7d6a121f13c",
+      "transcription_sha256": "170c818364e3818b10f4ae3c9aaabcca0af5ee5bf0ad4c167ef4656c009db996",
+      "mermaid_sha256": "ff5f8319698644c9728d62cc175cf68c73945b5facdc71a21d6981425d86e767",
+      "nodes": 8,
+      "edges": 7,
+      "svg_sha256": "89ce391e57e76d1d4531897d5461d4f35b59740422bd68ed551fb7a80025ac96",
+      "observation": "Followed A1–A5 from election through servicing and distribution to TaxVoucher and the delivery instruction. A6 and A7 distinguish securities and payment obligations with different instruction-end multiplicities."
+    },
+    "CorporateAction/Parties--1": {
+      "image_sha256": "6796a197a1445ecbb0af270411967ae6d4f0ffa2065c522c5c48d92c3b7bdd23",
+      "transcription_sha256": "6c0feb29ede8550aa59ed5017946b99e2a51f3c7f4f4bf0b543541cf787a742d",
+      "mermaid_sha256": "cc92eccf352c55b9e21c1ac1ebbb205aa8f4fe6dac46892b9cb709cdaaf5d2cd",
+      "nodes": 10,
+      "edges": 10,
+      "svg_sha256": "9e35495ed9101202dab3b3b0796373efdf2fe4ce25208aa70b1260b55bd1ebf6",
+      "observation": "Checked four subtypes of CorporateActionPartyRole, both proxy arrows into MeetingPartyRole and the separate account and meeting associations."
+    },
+    "SettlementAndReconciliation/Trade--1": {
+      "image_sha256": "140301c27cd6dd162df46daac8ed7580e1f1ed82d90b55f1cbd57c70477ee1c3",
+      "transcription_sha256": "fc752aae6959f3997389346d73549b8fb29ee8ebba7612e80a8647618b2f4de2",
+      "mermaid_sha256": "e81e02d02c16156101733bf5d985ffee98f61810fa98cb44c3898db6503671fb",
+      "nodes": 10,
+      "edges": 13,
+      "svg_sha256": "66014808db1b5a3fd4c41f57fa9a606f1a8c66913d55fe8ad5d8bf89205ccd40",
+      "observation": "Checked CrossTrade pointing to SecuritiesOrder and both financing subtypes pointing to SecuritiesFinancing. A6 and A7 distinguish closing and opening legs. The repeated horizontal closing-leg connector is described only in the notes."
+    },
+    "SettlementAndReconciliation/Execution--1": {
+      "image_sha256": "436e3a01517d598a8df1536841c7f06b55a4370e8929422f9939a1f97f3e9c69",
+      "transcription_sha256": "6142c36f742617b2932696fdd9b2a37164dd32f1ca1e3411ba3826a92af3afc1",
+      "mermaid_sha256": "f0a5d930d9f142de256b8dd0acfee78590402b1d0d8aa9881b2bfac4db989113",
+      "nodes": 13,
+      "edges": 14,
+      "svg_sha256": "c44824cd6a75120895158828cd8194d4eab7bd23b7aeff681899138a54a1feb4",
+      "observation": "Checked inheritance toward Trade and Market, and execution links to settlement and both obligations. A4 and A10 have uncertain multiplicities as recorded in the source transcription."
+    },
+    "SettlementAndReconciliation/Financing--1": {
+      "image_sha256": "18eb898586d5407f0d0ffac3772065f0af6392025bd428a46c7a9e42951adb10",
+      "transcription_sha256": "648396d5df29f6ba0535e9f0e7de3ca7277a6e4d2637c3059c03a12444649a19",
+      "mermaid_sha256": "15892650571933512f475dccad383f3e53df591e7760f623a8fae9107f9add20",
+      "nodes": 9,
+      "edges": 9,
+      "svg_sha256": "6ccc3281294da3c2d191292594d611c5185620967be4ccbbbe7bc40d658beef1",
+      "observation": "Verified arrows toward SecuritiesFinancing and Agreement, paired leg links A5 and A6 to SecuritiesTrade, and A7 to SecuritiesTradeExecution. Use the role table to distinguish the two legs."
+    },
+    "SettlementAndReconciliation/Financing--2": {
+      "image_sha256": "45215e3275549acdb4fafb849c2e7d0e970da2075f37b08344dd69ac18abe2d1",
+      "transcription_sha256": "20ebb5c46c862591bd896b8691439540216849ba0a09fca235ff88f1a15afc93",
+      "mermaid_sha256": "84fc1fbef67fa1d5d4b8c38b943b3ce470311d4c26dc6f0e050f1df86abc6f23",
+      "nodes": 40,
+      "edges": 57,
+      "svg_sha256": "47444fee1373bc2dc5df1ee47db9ed4b038e589ed51779ef04ac8fd866e90d3c",
+      "observation": "Checked PairOff and Option generalizations, the investment account chain and the AssetHolding branches. Dense crossing lines around SecuritiesQuantity and SecuritiesPricing require the association table. SecuritiesFinancing attributes are in the notes. Only selected paths were traced visually."
+    },
+    "SettlementAndReconciliation/Flows--1": {
+      "image_sha256": "2237909a5dd73fbfd538e1ce9f2b967fa4eb090db171c19462ab3b534de70c59",
+      "transcription_sha256": "a15402934eeee9825c4a196c1db9633fc87962d7e7676fb52ee7d86f147c06e3",
+      "mermaid_sha256": "9b8bb28a6fd5586db955bdff02ae394613870bbfb2cd6745773c07c6251d3e31",
+      "nodes": 17,
+      "edges": 24,
+      "svg_sha256": "a38f6b1b09e48173ee6a0e66b273a693286a4462de271ab9354bfd57e528482d",
+      "observation": "Checked both obligation subclasses, eight branches pointing to ObligationFulfilment, the SecuritiesClearing specialization, and the separate booking pair. Source overlap leaves A4 and A5 uncertain at PaymentObligation."
+    },
+    "SettlementAndReconciliation/Balance--1": {
+      "image_sha256": "893e23e1e546f26e9c01d73adf1cbf87a92c6e96e54929919b3dd56fb460ba16",
+      "transcription_sha256": "b01fffd7a8cbeff0e21f09d3a20be3c63044d1617ccd37b4f9197ad003af1ff2",
+      "mermaid_sha256": "f5c621894dc16a06520b49dc867005f5ec29dc93b3e1a58ced3b49069c0fc78c",
+      "nodes": 9,
+      "edges": 15,
+      "svg_sha256": "e479c2777f35210bb2873014c41a909890caa6eb68fb538b5e40123a0ca9238c",
+      "observation": "Checked three arrows toward Account, Balance and Entry, and the four A9–A12 links between SecuritiesBalance and SecuritiesQuantity. A9 remains uncertain. Source colors and derived notation are absent from the reconstruction."
+    },
+    "SettlementAndReconciliation/SecurityAttributes--1": {
+      "image_sha256": "8f160acf209d65780f9dc389e0af7cf10baf6d7a9f319a09beefddf81b390f72",
+      "transcription_sha256": "10cee03b1af0de2407133cd5e3f6d3d474b0e56f5fb599880fd03ae20c3e7d89",
+      "mermaid_sha256": "e4e1150c2b41687a9807a411649234d588667e4f2f375c9855c787460c8c4036",
+      "nodes": 12,
+      "edges": 11,
+      "svg_sha256": "17311a93e495488442e9cb0605b98cdf95c8106accbb05602051d87f56461e25",
+      "observation": "Verified the arrow from Security to Asset and nine associations from Security including Sector, Dividend and ComponentSecurity. Several multiplicities overlap beneath Security. Consult the table for each end."
+    },
+    "SettlementAndReconciliation/SecurityIdentification--1": {
+      "image_sha256": "27c876e4ac9e53b99e8ba35d0fe8b2cd0d20362d6dba1737fdcdceb43e1b903a",
+      "transcription_sha256": "0ca3a137a7272f6fc683ac47b8f21b4db82fc9549d050b71a1379daa49b40c64",
+      "mermaid_sha256": "affdfd423e8ff4f5658131c59b1fcb35866e0c644d057d59a901945d4e5de568",
+      "nodes": 7,
+      "edges": 8,
+      "svg_sha256": "19abbd335cf50d4f9e8dccc9de4da6cb6abe0eb0ff959199c9ed2349532868b8",
+      "observation": "Checked the A8 identification loop and separate market connections A6 and A7. The source arrow toward ISINIdentifier appears as an undirected A2 link in Mermaid. The direction is retained in the notes."
+    },
+    "SettlementAndReconciliation/SecuritiesParties--1": {
+      "image_sha256": "2c5205dde94e5902195b884e75d543a154c414f9c7da6952019ebc98a28a1a04",
+      "transcription_sha256": "599b0df54e781738daa70aab49807cbc3c18d02ac7e159566f408b138378919b",
+      "mermaid_sha256": "c20acc98ea833fde7b87ea5bc59d88286e3b54ac9a44e31b98e7726dc01ff907",
+      "nodes": 16,
+      "edges": 17,
+      "svg_sha256": "94db5aaff0263387465da0e4c54c0f057d3362ed4820fa3f7632af848fdada3e",
+      "observation": "Checked the three ContactPoint specializations, both identification and name hierarchies, and the five PostalAddress links. The original PostalAddress role labels for A7–A9 remain hard to assign."
+    },
+    "SettlementAndReconciliation/TradeParties--1": {
+      "image_sha256": "b5b81f0cb121b74e121bccfa1cf9660e34da5bc3494b836d5ca77fc7d34cd1b5",
+      "transcription_sha256": "815cf0639d7f92ddf9cf7b347ffe1c0168de50964165f9da613baf5680e0c2cb",
+      "mermaid_sha256": "95f26b9ef5be296764722573d5da164d7de0d9e203cc9d4dcb351ab1f2cc27e5",
+      "nodes": 16,
+      "edges": 16,
+      "svg_sha256": "78fe1f313fc7a8d317d64b36c3d4753c0fe0c76da86b683d65bbefaf57580138",
+      "observation": "Checked the six direct TradePartyRole specializations, five Broker branches, two SecuritiesTradePartyRole children and the arrow to Trade. Broker triangle tips overlap. Use the specialization list to distinguish branches."
+    },
+    "SettlementAndReconciliation/SettlementParties--1": {
+      "image_sha256": "e42550c4523c5e44f205704b1bdbf7d3f17ea8bb34246333bdc2fa21d0aab516",
+      "transcription_sha256": "8e0e82eb4b3a93e41d6822de793c2d76759034c3e8f7eee4f1b3ad3b40843c91",
+      "mermaid_sha256": "03e8fb3bc3c762fe5a7ba444e1eca83fed89aeb0e549905fc5094021fff7f38a",
+      "nodes": 14,
+      "edges": 13,
+      "svg_sha256": "44331136c65b5e7dbfb1f2b7249848e6361e2d0e30537ccae0483797099540f2",
+      "observation": "Checked all three direct SettlementPartyRole children and ten branches pointing to SecuritiesSettlementPartyRole. The original DeliveringSettlementParty package wording is retained in the notes."
+    },
+    "Collateral/CollateralManagement--1": {
+      "image_sha256": "9705984f7776c31bd8a07b0595bd28c246d1cbb24b20752bd33197361e493083",
+      "transcription_sha256": "790cb7c2a4043ab301b58599f4070672fd05a9201cb535f6c0b80baa9ce8f7af",
+      "mermaid_sha256": "435d98fb7bffe1ae2798fdb31f4eb68f7c60a17767094178be4eebae363d6338",
+      "nodes": 13,
+      "edges": 14,
+      "svg_sha256": "367952f56e33bf43969586990dbf70576526d722d56d865a45e64563c71fe5cf",
+      "observation": "Traced A13 and A14 from MarginCall and CollateralProposal to CollateralMovement, and A9 and A11 to CollateralSubstitution. End labels overlap below CollateralManagement. A1, A4 and A5 retain unresolved ends."
+    },
+    "Collateral/Agreement--1": {
+      "image_sha256": "f198e39a7986609ffeed259e5891cb277e80b84625e692dc0c09aec1e282f119",
+      "transcription_sha256": "bc68345cfb222caa3fd0cd4242d656a9ae9951cafc03f2e100349513be5c11ac",
+      "mermaid_sha256": "8f7ccae527d2a780af255fb99adbb768242b67756b18adee173079c002f980bf",
+      "nodes": 7,
+      "edges": 7,
+      "svg_sha256": "b8b19e37ce9c44f64b3636ccd45ed7aa01bbeff7dc8ea1a7d63f79a977f4aa33",
+      "observation": "Both agreement subtype arrows point to Agreement. A1 remains a separate association between those subtypes. Both term subtype arrows point to ExposureTerm, reached through A3."
+    },
+    "Collateral/Collateral--1": {
+      "image_sha256": "a447a3f7e37c75a2f3c663bec6cd70e54e7cfb1809e6da72ba8e1fb82ebe33fe",
+      "transcription_sha256": "a2ef44167448db40e3ec17970d1fc0810ecd2f42f584abd1eb6ce19820cd5587",
+      "mermaid_sha256": "e5054e18ee40fbbbcb60d24fc2471766c6d92c05a3e5b85070f4d8f95e49d60b",
+      "nodes": 6,
+      "edges": 7,
+      "svg_sha256": "57d611426e614a1521e52378a7e2acd7ca2cc24ac8198931bb5a08ae88259221",
+      "observation": "Checked paths from the agreement and status through Collateral, with three separate AssetHolding links A5–A7. The A6 multiplicity at AssetHolding remains unresolved."
+    },
+    "Collateral/CollateralParties--1": {
+      "image_sha256": "e3195570c9d5623c9c9b2f02a9a2a92a243175e6fab512a30ed090f944931697",
+      "transcription_sha256": "77917dca38847ce834107c4e20c18817fd761e39e716a85fcfe72a559e324ce8",
+      "mermaid_sha256": "69bd931132dab9db3cae70269aed3a9ecdb68fb934db0ef07e622a7936788e94",
+      "nodes": 5,
+      "edges": 4,
+      "svg_sha256": "752e89b0af89e2e67d84ba1cccec463b7ddb2450c6208911767a930503f46dd7",
+      "observation": "Checked that GiverRole, ServicingPartyRole, TripartyAgent and TakerRole all point to CollateralPartyRole with hollow triangles."
+    },
+    "Collateral/RiskEvaluation--1": {
+      "image_sha256": "45ed6b59f45076c1706f86884e1a26685ad33a003aa5699e6a1df1592165d79a",
+      "transcription_sha256": "f2b59cc361c66559cbbfce3a2b320b551125e4d6df6ee3b2669ef63b412c2571",
+      "mermaid_sha256": "866cee025edf5c08c5f6a264840b04c5fc99019260d22427a73c969629a22d36",
+      "nodes": 6,
+      "edges": 7,
+      "svg_sha256": "8adb0935a35bdca062524236493987ae0f8d8fe2c8c6dbc842dcb1c007fe296b",
+      "observation": "Checked both CollateralBalance associations and both MarginAmountRequirement associations. A3 and A6 have uncertain ends in this lower drawing, which is covered in the combined Calc rendering."
+    },
+    "Collateral/RiskEvaluation--2": {
+      "image_sha256": "0e7c78c6456abeeb3540c114e2f2ea6d1732a2ae00c12837dfccf6c4e64e0cc0",
+      "transcription_sha256": "10929adae95315ce28f561db31b6b982aedea96288370952d8d45dad4e9e02bd",
+      "mermaid_sha256": "eb7b62315e7dc064d87969f35eca02321849a66a8e605593c34a7f3771ef1f8a",
+      "nodes": 6,
+      "edges": 7,
+      "svg_sha256": "68636e1f92b6751676064065abe95d2e009520c4b9aad9b4d1c28c40c1340f70",
+      "observation": "The upper drawing keeps both pairs of associations from ExposureCalculation. A6 shows * at MarginAmountRequirement, unlike the unclear lower drawing. A3 still shows ? at ExposureCalculation."
+    },
+    "Collateral/MarginCall--1": {
+      "image_sha256": "03ed54bc7449b05a5f89282ca200bb1d8729e62c25f3564647d10599d6f5dba0",
+      "transcription_sha256": "73f2ba1ce97fe1428372535e8b570022dc77734596bc89504784508953793e16",
+      "mermaid_sha256": "7c436a703704cbf4a1f06faf8c3d579c220e363050968d3919bc2543813b9ea2",
+      "nodes": 14,
+      "edges": 14,
+      "svg_sha256": "3de8246cc9f95bed3e065dffaab3bd5f00828e0b96fec4132b35dd99c25f8d38",
+      "observation": "Checked A1 and A2 to ExpectedCollateralType, both clearing generalizations, and the separate balance network. Multiplicities cluster below MarginCall. The A6 contribution end remains unclear."
+    },
+    "ProxyVoting/Meeting--1": {
+      "image_sha256": "055851c920fdbedd54f90a89e73bc8a6d1f0af6cf16b1686984e098278fd037b",
+      "transcription_sha256": "4a7fe4e1f6a085d991601b828a3b5deb8f939a97364cd17f401638d6062c357d",
+      "mermaid_sha256": "36b04c28a984395cca3e9acdc15dffea745692bf64f2945ffbc82490834ecb88",
+      "nodes": 10,
+      "edges": 11,
+      "svg_sha256": "838e8623376620aea52d3c0066bc571838810375d1128bea315bdc07c12101ab",
+      "observation": "Followed the voting, contact and proxy appointment links A1–A5 and the remaining conditions around Meeting. Meeting-end multiplicities are crowded in the render. VotingCondition labels are also close together in the source."
+    },
+    "ProxyVoting/Deadlines--1": {
+      "image_sha256": "10a0e81f6caa4ea535108f16a392b3de725036bd8dc274ab7fa36f325b4c4db3",
+      "transcription_sha256": "3479b4bfb10118ee9a3621e12d1a5422093e19a1a409946c38ac4d3a006d6c97",
+      "mermaid_sha256": "554a020916321cfda689ec56e39afafaadc1bbd07876a0dc4236c3dbeb7f05be",
+      "nodes": 14,
+      "edges": 13,
+      "svg_sha256": "c0d63eabbbb1c691f8e0b79be9162643ef1fe0a6a94329c11aa6282ec75d3e03",
+      "observation": "Verified the three direct Deadline subclasses, all nine arrows to MeetingDeadline and the separate A1 association to Meeting. Arrowheads cluster on the parent box."
+    },
+    "ProxyVoting/Servicing--1": {
+      "image_sha256": "b9f89ab9cecbdbf1b1193c93b8319185bf298e0ba6eb7cdc1fdf3b826653cdf4",
+      "transcription_sha256": "12bbe2dd33a25469c26fa4c0cd1b5c0ce23fcd5942ae21e80b514414866e95fe",
+      "mermaid_sha256": "3987331e2cda021c8a5c8903ff49b198d5ed8235d9d054980ca00d856ca6aa32",
+      "nodes": 11,
+      "edges": 10,
+      "svg_sha256": "6a2b03c742de8924e7d84b3b13c5a33a8cae03cf9043c904b5a2c254cbc3f05b",
+      "observation": "Checked IssuerMeeting pointing to Meeting, A8 reaching ProxyAppointment and A9 reaching MeetingResultDissemination. Use the source-specific table for the A9 end labels, which differ from Result."
+    },
+    "ProxyVoting/Instruction--1": {
+      "image_sha256": "dc230aa163436128cfc808cb1f4d0ed32863f37a5738fcf86edbed1aaa4e9301",
+      "transcription_sha256": "c2f8403eefdf4dcc0bae723de4410b6f92078dfb94b23f8b575dedaaf4c08812",
+      "mermaid_sha256": "836e12434c012a9b40928cec5bf3f813dc6d3576ee6b58093b1039d29bd659d4",
+      "nodes": 12,
+      "edges": 12,
+      "svg_sha256": "ccba91059637aa5a418417de3d96ad88ddf3c229759509d6fe26878bd9dc25d1",
+      "observation": "Checked both links A6 and A7 into VoteInstructionRequest, the voting and attendance branches, and the unlabelled multiplicity on the ProxyAppointment end of A3."
+    },
+    "ProxyVoting/Result--1": {
+      "image_sha256": "a9d95ef0d1c071fe26654e87671754363dfb35d0bdd7a8a2dfcb049f291eaa89",
+      "transcription_sha256": "5a3e0a2dad2c3260ac6a5f36d6fa57c391ef26766f5a6e33d04d137edbc6f914",
+      "mermaid_sha256": "51ff725f9a134f937da8d0e0b66b4b88b85f53990dfd7edd3e802dec82fa6155",
+      "nodes": 9,
+      "edges": 9,
+      "svg_sha256": "dc731bd9d83a3a283e18a4c844125cbeaf85b2c2d25a1c3e161d4b030ef46e79",
+      "observation": "Followed A2–A5 from MeetingServicing through dissemination and VoteResult to Vote and Resolution. A6 connects Resolution directly to Meeting. A2 end labels differ from Servicing."
+    },
+    "ProxyVoting/Parties--1": {
+      "image_sha256": "2f15512403f6975195e36bcc545a4366ae1271aa08ad2c9c0a3250262fe9dea2",
+      "transcription_sha256": "3de4c9015a00b60118b893c15169c8df5ea2f5b12936d001b9dce5287ee92d64",
+      "mermaid_sha256": "dfd779e13bc7b7386f59f510eaad2c2ab5a29e23685856405a76a5ec92b19fae",
+      "nodes": 8,
+      "edges": 7,
+      "svg_sha256": "ae241ba8650556a79ff3522aa4e31c8956e80731fa72823bef3e45ae720ca99e",
+      "observation": "Checked that all seven arrows point directly to MeetingPartyRole, including the separate ProxyAssignerRole and AssignedProxyRole branches."
+    },
+    "Treasury/Option--1": {
+      "image_sha256": "455a839e835539ce4189316e9eeee54c210812e884114293a10dfdd67431e6bf",
+      "transcription_sha256": "7756c6249d923b46aec00b724c9100d82ce7ca75efb65a3e24592594442f19ae",
+      "mermaid_sha256": "42eafc0a3c868ed85c9e441bd571f9984912d9d0db8efdaea6ffeec468b9ea58",
+      "nodes": 7,
+      "edges": 7,
+      "svg_sha256": "1efaf31a9f36fe598353e31bf5352298121c1deb2de062ecac4e3968762b2a76",
+      "observation": "Both generalizations point to TreasuryTrade. Compared all five numbered associations and checked the premium and agreed-rate endpoints. Several labels sit close together under CurrencyOption."
+    },
+    "Treasury/NDF--1": {
+      "image_sha256": "c0bab6b611a95058b2bd448e1b40196705ff945caebeb3514ac5d37bb553d1ae",
+      "transcription_sha256": "8c0ff1b32ee68e4e1061cb65a5b63da07f56057f834b208654da0825482bab91",
+      "mermaid_sha256": "45c07d488007c2e9f252b62480b91c2c965af1bf2439220fdd94e04eb51632fd",
+      "nodes": 5,
+      "edges": 7,
+      "svg_sha256": "5b68674ccc84033687d521e7daedb9bfc7bbdca3916d62d1b66185811c168bd9",
+      "observation": "Checked NonDeliverableTrade inheritance through ForeignExchangeTrade, separate A2 and A3 leg lines and both FixingCondition links. Leg colors are replaced by association numbers."
+    },
+    "Treasury/Parties--1": {
+      "image_sha256": "22a618a7b6b63078cca07dd84981de9678dca8d849f35a884c09b5ffa57cfd0f",
+      "transcription_sha256": "e44ad2048efc250c7585ce7e0a2677a6d044696244d98c3f0a7cc0197d2e4c57",
+      "mermaid_sha256": "5e1dcfab9770f30f404fe8840fe72feb30bb9609628c573919d442df18b68a4a",
+      "nodes": 16,
+      "edges": 16,
+      "svg_sha256": "e8309faff78d0902d35336e326d131ef88675acc21b7e84351aa5f5f1570f54a",
+      "observation": "Traced the four Role branches, trading and settlement subtypes, System specialization and A1–A3 endpoints. The four arrowheads at Role are crowded."
+    },
+    "Treasury/FXTrade--1": {
+      "image_sha256": "9c9b780a63bac0d0d7816cd702f7c60aad244c1770fb26de1af4bef24ffa772d",
+      "transcription_sha256": "b8af02cd5eb4351ee4a81770d44d7ab5918145ed856fb05ecef7decc4ea58ce0",
+      "mermaid_sha256": "1c6c1964f6e9df50d5c20d004b581b81c71cfa38d5fec3851f8f931f34b636ee",
+      "nodes": 9,
+      "edges": 9,
+      "svg_sha256": "aaa1f555d10d84cb30954d59d29205299edb2c2af266db44331994756c53f75c",
+      "observation": "Checked MasterAgreement, the Trade hierarchy, A3 with two swap legs, and the distinct A4 payment and A5 currency associations. The A4 asterisk remains separate from the note about normal payments."
+    },
+    "Treasury/FX PostTrade--1": {
+      "image_sha256": "8fbac74779f1e4d3fd749cb334886c42c5039c85e55ccc48fc4d275f1d86125f",
+      "transcription_sha256": "c77c2aa1ecd936b345942080c56f0c1f5d72bb3ea64899792e47bac5f221c645",
+      "mermaid_sha256": "45b460e2eefc7c45373f9800391e002700f6cf72d410ca9cd1c663f012ea6502",
+      "nodes": 18,
+      "edges": 20,
+      "svg_sha256": "1935735390735d6829b83f7a748ab35c95404b36dc2b7d872fbd4ccb21caefca",
+      "observation": "Checked the Trade and Obligation generalizations, identification and reporting branches, CurrencyExchange links and the direct and party-mediated CashAccount connections. The source supplies no multiplicities."
+    },
+    "Treasury/FX PostTrade Confirmation--1": {
+      "image_sha256": "7ec3afa3bdad0170308fd7532f69ab1ddbf8a58a3f8130a1337173f19a0fa52f",
+      "transcription_sha256": "0a5a09194fcc3f985d4b424d1a461141bfc5d38cfdb2b5a7a16d9151f45b139b",
+      "mermaid_sha256": "9fdf7d4b5b12a2be9c4917cc485f7f8ac06b922a0e5831427f161d62c4a0266f",
+      "nodes": 24,
+      "edges": 29,
+      "svg_sha256": "709d762775771ad9385506ccdd055842ed7a5863d388ea4445072fb97a480010",
+      "observation": "Traced TreasuryTrade and identification inheritance, A6–A7 at DateTimePeriod and the A20–A23 quantity and pricing branches. The detached AssessmentValidityPeriod role remains unresolved."
+    },
+    "Treasury/FX Post Trade Capture--1": {
+      "image_sha256": "5d46670d867e1a4fded47b6413da560083c8437146403114c458ae0aca46f8a6",
+      "transcription_sha256": "31c2cad9a4518470cd097dde637951a7ac0a8210d96846199d4fd63c877c6849",
+      "mermaid_sha256": "31cce23953371229bc87df3a5efb3ffe3071ec72e8e9a7593477aa094deec23a",
+      "nodes": 20,
+      "edges": 20,
+      "svg_sha256": "efaf38399db7c47f29fb3cc670cde5b4027b262e37dee3444aed9d4e24da003c",
+      "observation": "Checked YieldCalculation inputs, order and status branches, SecuritiesTradeIdentification inheritance, and CurrencyExchange links to Account and ForeignExchangeTrade. The source omits multiplicities."
+    },
+    "Treasury/Netting--1": {
+      "image_sha256": "625bb00bbd583c959e7ebf5c6fc1f25505eac61f752918a1a68bea910b5f9b7e",
+      "transcription_sha256": "0bb7f571bddaf61e7d725d4fb335dd70448d0cd79a12b599592b7b859fcb2fd6",
+      "mermaid_sha256": "984ae7d8fa13e719e987596a6e7175c3bbfe5b05f00c7ef1d6b765f4c48a8e4a",
+      "nodes": 28,
+      "edges": 31,
+      "svg_sha256": "3ed4dfc8c2112534fac6ca1c939ebca2f80adfcabfebb760daaad4bde962a3e6",
+      "observation": "Traced Netting through SecuritiesClearing and Clearing, the System and Trade hierarchies, and the CurrencyExchange branch. A22 preserves the FixingCondition link, with the opposite FixingRate label placement in FX PostTrade still qualified."
+    }
+  }
+}

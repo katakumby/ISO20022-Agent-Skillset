@@ -1,11 +1,17 @@
 ---
 name: iso20022-refresh
-description: Refresh selected ISO 20022 message definitions or message-set publication editions from newly supplied local raw files, preserving source provenance, canonical references, shared dependencies, and review history. Use for adding a version, incorporating corrected documentation, or resuming an incomplete refresh; ordinary knowledge lookup does not require this skill.
+description: Refresh selected ISO 20022 business model workbooks, message definitions or message-set publication editions from newly supplied local raw files, preserving source provenance, canonical references, shared dependencies, and review history. Use for adding a version, incorporating corrected documentation, or resuming an incomplete refresh; ordinary knowledge lookup does not require this skill.
 ---
 
 # ISO 20022 refresh
 
 Maintain the existing knowledge base using local supplied evidence. This skill orchestrates the repository's focused helpers and source review; it does not download publications or run a corpus conversion automatically.
+
+## Select the maintenance workflow
+
+For legacy `.xls` business model workbooks in `raw-input/business_model`, use the [business model workflow](references/business-model-refresh.md). The scripts in this skill scan, extract and stage source-bound views, then verify or activate an immutable research snapshot. Keep this workflow independent of the message authoring tools below.
+
+For message definitions and publication editions, follow the remaining sections. They require the separate full authoring workspace. A research installation alone lacks its writers and job registers.
 
 ## Locate and understand the repository
 

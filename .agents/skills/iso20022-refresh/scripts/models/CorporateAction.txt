@@ -1,0 +1,128 @@
+sha256 8ed2891bd20cab503cdf8d6d1c1e9225a11fc2004a24ff1f313bfbe59a1c5cf3
+[EventsAndOptions--1]
++ CorporateActionEvent MandatoryCorporateAction VoluntaryCorporateAction ChoiceCorporateAction CorporateActionOption SecuritiesModification Security Organisation
+MandatoryCorporateAction < CorporateActionEvent
+VoluntaryCorporateAction < CorporateActionEvent
+ChoiceCorporateAction < MandatoryCorporateAction
+CorporateActionEvent 1 RelatedCorporateEvent -- SecuritiesModification * SecuritiesModification
+SecuritiesModification 0..1 Modification -- Security 0..1 NewSecurityReferenceData
+SecuritiesModification 1 SecuritiesModification -- Organisation 1 NewOrganisationInformation
+ChoiceCorporateAction 0..1 RelatedChoiceCorporateAction -- CorporateActionOption * CorporateActionOptionDefinition
+! ChoiceCorporateAction branches from MandatoryCorporateAction in the drawing. The option association is drawn specifically from ChoiceCorporateAction.
+
+[EventParameters--1]
++ CorporateActionEvent ClassAction CorporateActionEventRegistration SuspensionPeriod BiddingConditions Lottery CorporateActionFeesAndCharges Issuance CorporateActionStatus Tax SecuritiesQuantity CorporateActionPrice CurrencyExchange MarketClaim Meeting ContactPoint Security SecuritiesModification
+CorporateActionEvent 0..1 - -- ClassAction * RelatedClassAction
+CorporateActionEvent 0..1 - -- CorporateActionEventRegistration * CorporateActionEventRegistration
+CorporateActionEvent 0..1 - -- SuspensionPeriod 0..1 SuspensionPeriod
+CorporateActionEvent 0..1 - -- BiddingConditions 0..1 BiddingConditions
+CorporateActionEvent 0..1 - -- Lottery 0..1 Lottery
+CorporateActionEvent 0..1 - -- CorporateActionFeesAndCharges 0..1 CorporateActionCharge
+CorporateActionEvent 1 - -- Issuance * Issuance
+CorporateActionEvent 0..1 - -- CorporateActionStatus * CorporateActionStatus
+CorporateActionEvent 1 - -- Tax 1 TransactionTax
+CorporateActionEvent 1 - -- SecuritiesQuantity * FractionalQuantity
+CorporateActionEvent 1 - -- SecuritiesQuantity * SecuritiesQuantity
+CorporateActionEvent 1 - -- SecuritiesQuantity 1 SecuritiesQuantitySought
+CorporateActionEvent 0..1 - -- CorporateActionPrice * CorporateActionPrice
+CorporateActionEvent 1 - -- CurrencyExchange * ExchangeRate
+CorporateActionEvent 0..1 - -- MarketClaim * MarketClaim
+CorporateActionEvent 0..1 - -- Meeting * RelatedMeeting
+CorporateActionEvent 0..1 - -- ContactPoint * DocumentationLocation
+CorporateActionEvent * - -- Security 1 UnderlyingSecurity
+CorporateActionEvent 1 - -- SecuritiesModification * SecuritiesModification
+SecuritiesModification ? Modification -- Security 0..1 NewSecurityReferenceData
+ContactPoint 1..* MeetingLocation -- Meeting ? ContactPointForMeeting
+! Three distinct connectors lead to SecuritiesQuantity. The diagram gives separate end labels for fractional quantity, securities quantity and securities quantity sought.
+! Labels overlap at the SecuritiesModification end towards Security and at the Meeting end towards ContactPoint. The closely placed event-side multiplicities for UnderlyingSecurity and DocumentationLocation warrant verification.
+
+[Deadlines--1]
++ Deadline CorporateActionEvent SecuritiesBlockingDeadline MeetingDeadline SecuritiesRegistrationDeadline CorporateActionDeadline
+SecuritiesBlockingDeadline < Deadline
+MeetingDeadline < Deadline
+SecuritiesRegistrationDeadline < Deadline
+CorporateActionDeadline < Deadline
+Deadline 0..1 Deadline -- CorporateActionEvent 0..1 RelatedCorporateActionEvent
+! The source adds a trailing period after the role label RelatedCorporateActionEvent.
+
+[ProceedsDefinition--1]
++ CorporateActionOption ProceedsDefinition CashProceedsDefinition SecuritiesProceedsDefinition Dividend Interest
+CashProceedsDefinition < ProceedsDefinition
+SecuritiesProceedsDefinition < ProceedsDefinition
+CorporateActionOption 0..1 Option -- ProceedsDefinition * ProceedsDefinition
+CashProceedsDefinition * CashProceeds -- Dividend * Dividend
+CashProceedsDefinition * - -- Interest * Interest
+
+[Entitlement--1]
++ CorporateActionEvent CorporateActionServicing CorporateActionNotification CorporateActionOptionServicing CorporateActionOption ProceedsDefinition
++ SecuritiesQuantity SecuritiesEntry SecuritiesAccount SecuritiesBalance CorporateActionEntitlement CorporateActionSecuritiesEntitlement CorporateActionCashEntitlement
+CorporateActionSecuritiesEntitlement < CorporateActionEntitlement
+CorporateActionCashEntitlement < CorporateActionEntitlement
+CorporateActionEvent 1 CorporateActionEvent -- SecuritiesQuantity * SecuritiesQuantity
+CorporateActionEvent 1 RelatedCorporateActionEvent -- SecuritiesQuantity 1 SecuritiesQuantitySought
+SecuritiesQuantity - FinancialInstrumentQuantity -- SecuritiesEntry 0..1 Entry
+CorporateActionEvent * Event -- CorporateActionServicing * Services
+CorporateActionNotification * CorporateActionEventNotification -- CorporateActionServicing 0..1 RelatedServicing
+CorporateActionServicing 0..1 RelatedServicing -- CorporateActionOptionServicing * CorporateActionOptionServicing
+CorporateActionOptionServicing * RelatedOption -- CorporateActionOption 0..1 CorporateActionOptionServicing
+CorporateActionOption 0..1 Option -- ProceedsDefinition * ProceedsDefinition
+CorporateActionServicing * CorporateActionServicing -- SecuritiesAccount * SecuritiesAccount
+SecuritiesAccount * SecuritiesAccount -- SecuritiesEntry * SecuritiesEntry
+SecuritiesAccount 0..1 SecuritiesAccount -- SecuritiesBalance * SecuritiesBalance
+SecuritiesEntry ? SecuritiesEntry -- SecuritiesBalance 0..1 SecuritiesBalance
+CorporateActionServicing 0..1 RelatedServicing -- CorporateActionEntitlement * CorporateActionEntitlement
+CorporateActionEntitlement 0..1 UninstructedBalanceRelatedEntitlement -- SecuritiesBalance * UninstructedBalance
+CorporateActionEntitlement 0..1 EligibleBalanceRelatedEntitlement -- SecuritiesBalance * EligibleBalance
+CorporateActionEntitlement 0..1 InstructedBalanceRelatedEntitlement -- SecuritiesBalance * InstructedBalance
+! Follow each balance connector separately. The eligible, instructed and uninstructed end labels are crowded. The SecuritiesEntry end towards SecuritiesBalance is partly obscured.
+! The diagram places RelatedOption alongside CorporateActionOptionServicing and CorporateActionOptionServicing alongside CorporateActionOption. The Servicing worksheet places those labels the other way round.
+
+[Servicing--1]
++ SecuritiesModification CorporateActionEvent CorporateActionServicing SecuritiesAccount MandatoryCorporateAction VoluntaryCorporateAction ChoiceCorporateAction
++ CorporateActionOptionServicing CorporateActionOption ProceedsDefinition CashProceedsDefinition SecuritiesProceedsDefinition CorporateActionNotification
++ CorporateActionElection CorporateActionEntitlement CorporateActionCashEntitlement CorporateActionDistribution CorporateActionProceedsDeliveryInstruction PaymentObligation SecuritiesDeliveryObligation
+MandatoryCorporateAction < CorporateActionEvent
+VoluntaryCorporateAction < CorporateActionEvent
+ChoiceCorporateAction < MandatoryCorporateAction
+CashProceedsDefinition < ProceedsDefinition
+SecuritiesProceedsDefinition < ProceedsDefinition
+CorporateActionCashEntitlement < CorporateActionEntitlement
+SecuritiesModification * SecuritiesModification -- CorporateActionEvent 1 RelatedCorporateEvent
+CorporateActionEvent * Event -- CorporateActionServicing * Services
+CorporateActionServicing * CorporateActionServicing -- SecuritiesAccount * SecuritiesAccount
+CorporateActionServicing 0..1 - -- CorporateActionOptionServicing * CorporateActionOptionServicing
+CorporateActionServicing 0..1 - -- CorporateActionNotification * CorporateActionEventNotification
+CorporateActionServicing 0..1 - -- CorporateActionEntitlement * CorporateActionEntitlement
+CorporateActionServicing 0..1 - -- CorporateActionElection - CorporateActionElection
+CorporateActionServicing 0..1 - -- CorporateActionDistribution * CorporateActionDistribution
+ChoiceCorporateAction 0..1 RelatedChoiceCorporateAction -- CorporateActionOption - CorporateActionOptionDefinition
+CorporateActionOptionServicing * CorporateActionOptionServicing -- CorporateActionOption 0..1 RelatedOption
+CorporateActionOption 0..1 Option -- ProceedsDefinition * ProceedsDefinition
+CorporateActionOption * Option -- CorporateActionDistribution * Distribution
+CorporateActionDistribution 1 RelatedDistribution -- CorporateActionProceedsDeliveryInstruction * CorporateActionProceedsDeliveryInstruction
+CorporateActionProceedsDeliveryInstruction 1 RelatedCorporateAction -- PaymentObligation * CashProceedsMovement
+CorporateActionProceedsDeliveryInstruction 0..1 RelatedCorporateAction -- SecuritiesDeliveryObligation * SecuritiesProceedsMovement
+! The second subtype of CorporateActionEntitlement is truncated as CorporateActionSecuritiesEntitle... in this image. The separate Entitlement view spells out CorporateActionSecuritiesEntitlement.
+
+[ElectionAndDistribution--1]
++ CorporateActionElection CorporateActionServicing CorporateActionEvent CorporateActionDistribution CorporateActionProceedsDeliveryInstruction TaxVoucher SecuritiesDeliveryObligation PaymentObligation
+CorporateActionElection * CorporateActionElection -- CorporateActionServicing 0..1 RelatedServicing
+CorporateActionServicing * Services -- CorporateActionEvent * Event
+CorporateActionServicing 0..1 RelatedServicing -- CorporateActionDistribution * CorporateActionDistribution
+CorporateActionDistribution 0..1 Distribution -- TaxVoucher 1 TaxVoucher
+CorporateActionDistribution 1 RelatedDistribution -- CorporateActionProceedsDeliveryInstruction * CorporateActionProceedsDeliveryInstruction
+CorporateActionProceedsDeliveryInstruction 0..1 RelatedCorporateAction -- SecuritiesDeliveryObligation * SecuritiesProceedsMovement
+CorporateActionProceedsDeliveryInstruction 1 RelatedCorporateAction -- PaymentObligation * CashProceedsMovement
+
+[Parties--1]
++ CorporateActionEvent CorporateActionPartyRole Account Meeting MeetingPartyRole MarketClaimCounterparty CorporateActionAgent CorporateActionOfferor ProxyAgent ProxyAssignerRole
+MeetingPartyRole < CorporateActionPartyRole
+MarketClaimCounterparty < CorporateActionPartyRole
+CorporateActionAgent < CorporateActionPartyRole
+CorporateActionOfferor < CorporateActionPartyRole
+ProxyAgent < MeetingPartyRole
+ProxyAssignerRole < MeetingPartyRole
+CorporateActionEvent * CorporateActionEvent -- CorporateActionPartyRole 1 CorporateActionPartyRole
+CorporateActionPartyRole 1 - -- Account * Account
+CorporateActionEvent 0..1 CorporateEvent -- Meeting * RelatedMeeting
+Meeting * Meeting -- MeetingPartyRole * PartyRole

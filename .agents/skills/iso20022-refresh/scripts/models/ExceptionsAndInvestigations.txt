@@ -1,0 +1,36 @@
+sha256 efcab838ce9184cdec3996634306ae0d4e9611831e74f3a11a7d46973935bc07
+[Case--1]
++ InvestigationPartyRole InvestigationCase Assigner Assignee StatusOriginator CaseCreator PaymentInvestigationCase InvestigationCaseStatus CashEntry Payment PaymentExecution PaymentStatus
+Assigner < InvestigationPartyRole
+Assignee < InvestigationPartyRole
+StatusOriginator < InvestigationPartyRole
+CaseCreator < InvestigationPartyRole
+PaymentInvestigationCase < InvestigationCase
+InvestigationPartyRole * InvestigationPartyRole -- InvestigationCase * InvestigationCase
+InvestigationCase * LinkedCase -- InvestigationCase * OriginalInvestigationCase
+InvestigationCase 0..1 InvestigationCase -- InvestigationCaseStatus * Status
+PaymentInvestigationCase 0..1 RelatedInvestigationCase -- CashEntry * UnderlyingCashEntry
+PaymentInvestigationCase 0..1 RelatedInvestigationCase -- PaymentExecution 1 UnderlyingInstruction
+PaymentInvestigationCase 0..1 RelatedInvestigationCase -- PaymentStatus * PaymentStatus
+PaymentInvestigationCase 0..1 RelatedInvestigationCase -- Payment * UnderlyingPayment
+Payment 0..1 Payment -- PaymentStatus * PaymentStatus
+! The OriginalInvestigationCase end and the PaymentStatus end facing PaymentInvestigationCase carry minus signs. Several RelatedInvestigationCase labels overlap.
+
+[Resolution--1]
++ InvestigationCase InvestigationResolution Reassignment PaymentInvestigationCaseResolution DuplicateCase InvestigationCaseStatus CashSettlement CashEntry PaymentExecution Payment DebitAuthorisation PaymentInvestigationCaseRejection
+Reassignment < InvestigationResolution
+PaymentInvestigationCaseResolution < InvestigationResolution
+DuplicateCase < InvestigationResolution
+InvestigationCase * LinkedCase -- InvestigationCase * OriginalInvestigationCase
+InvestigationCase 0..1 ReassignedCase -- Reassignment 0..1 Reassignment
+InvestigationCase 0..1 InvestigationCase -- InvestigationResolution * InvestigationResolution
+InvestigationCase * DuplicatedCase -- DuplicateCase 0..1 DuplicateCaseResolution
+InvestigationCase 0..1 InvestigationCase -- InvestigationCaseStatus * Status
+PaymentInvestigationCaseResolution 0..1 - -- CashSettlement 0..1 CoverCorrection
+PaymentInvestigationCaseResolution 0..1 - -- CashEntry * EntryCorrection
+PaymentInvestigationCaseResolution 0..1 - -- PaymentExecution * PaymentExecutionCorrection
+PaymentInvestigationCaseResolution 0..1 - -- Payment * PaymentCorrection
+PaymentInvestigationCaseResolution 0..1 - -- DebitAuthorisation 0..1 DebitAuthorisationConfirmation
+PaymentInvestigationCaseResolution - - -- PaymentInvestigationCaseRejection - InvestigationCaseRejection
+Payment 0..1 AuthorisedReturn -- DebitAuthorisation 0..1 RelatedDebitAuthorisation
+! Labels at InvestigationCase converge. Verify the DuplicatedCase and status multiplicities before reliance. OriginalInvestigationCase and InvestigationCaseRejection have minus signs.

@@ -1,5 +1,7 @@
 # Business meaning
 
+For components, role hierarchies, associations or multiplicities, use the [business model guide](business-model.md). A static model view alone cannot establish message direction, chronology or mandatory XML fields.
+
 Resolve the collection and exact message when applicable. Follow business.md, mdr-evidence.md, roles.md, source sections, flows and scoped participants. Many message indexes are navigation pages rather than full business descriptions.
 
 Use MDR text for purpose, actors, responsibilities, process sequencing and business rules. An XML name or containment relation alone cannot establish a sender, owner, process or business condition. Separate statements about the requested message from related-message or ambiguous pronoun clauses.

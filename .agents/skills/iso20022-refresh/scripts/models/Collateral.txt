@@ -1,0 +1,87 @@
+sha256 e04d022a31bffb1706502d19f81eeb976a1e22b3f89e1ab933717b91a9b5af79
+[CollateralManagement--1]
++ CollateralManagement CollateralAgreement ExposureCalculation MarginCall CollateralProposal CollateralValuation Adjustment DisputeManagement CollateralInterestAdministration CollateralSubstitution Collateral CollateralStatus CollateralMovement
+CollateralAgreement ? AgreedTerms -- CollateralManagement 0..1 CollateralManagement
+ExposureCalculation 0..1 RiskToCover -- CollateralManagement * RiskCoverage
+CollateralManagement 1 RelatedManagementProcess -- MarginCall * MarginCall
+CollateralManagement ? RelatedManagementProcess -- CollateralProposal * CollateralProposal
+CollateralManagement ? RelatedManagementProcess -- CollateralValuation * CollateralValuation
+CollateralManagement 0..1 CollateralManagement -- Adjustment * FeesAndCommissions
+CollateralManagement 0..1 RelatedManagementProcess -- DisputeManagement * DisputeManagement
+CollateralManagement 1 CollateralManagement -- CollateralInterestAdministration * InterestManagement
+CollateralManagement 0..1 RelatedManagementProcess -- CollateralSubstitution * CollateralSubstitution
+CollateralManagement 1 CollateralManagement -- Collateral * Collateral
+Collateral * NewCollateral -- CollateralSubstitution 0..1 RelatedCollateralSubstitution
+Collateral 0..1 Collateral -- CollateralStatus * Status
+MarginCall * MarginCall -- CollateralMovement * CollateralMovement
+CollateralProposal 1 RelatedCollateralProposal -- CollateralMovement * ProposedCollateralMovement
+! Several labels overlap near CollateralManagement. AgreedTerms intersects a symbol at the agreement end. Verify multiplicities for the proposal and valuation branches before relying on them.
+
+[Agreement--1]
++ Agreement MasterAgreement CollateralAgreement StandingSettlementInstruction ExposureTerm IndependentAmountTerm VariationMarginTerm
+MasterAgreement < Agreement
+CollateralAgreement < Agreement
+IndependentAmountTerm < ExposureTerm
+VariationMarginTerm < ExposureTerm
+MasterAgreement * AssociatedMasterAgreement -- CollateralAgreement 0..1 CollateralAgreement
+CollateralAgreement 1 RelatedCollateralAgreement -- StandingSettlementInstruction * StandingSettlementInstructions
+CollateralAgreement 0..1 RelatedCollateralAgreement -- ExposureTerm * ExposureTerm
+! The agreement subtypes also have a direct association with one another.
+
+[Collateral--1]
++ CollateralAgreement CollateralStatus Collateral CollateralBalance Account AssetHolding
+CollateralAgreement 1 CollateralAgreement -- Collateral * Collateral
+CollateralStatus * Status -- Collateral 0..1 Collateral
+Collateral * CollateralDescription -- CollateralBalance 0..1 CollateralBalance
+Collateral 0..1 RelatedCollateralProcess -- Account * CollateralAccount
+Collateral 1 VariationMarginCollateral -- AssetHolding * VariationMarginAssetHolding
+Collateral 1 IndependentAmountCollateral -- AssetHolding ? SegregatedIndependentAmountAssetHolding
+Collateral * Collateral -- AssetHolding 1 AssetHolding
+! Three distinct connectors link Collateral and AssetHolding. The two upper role labels touch at the AssetHolding box, obscuring the multiplicity on the middle line.
+
+[CollateralParties--1]
++ CollateralPartyRole GiverRole ServicingPartyRole TripartyAgent TakerRole
+GiverRole < CollateralPartyRole
+ServicingPartyRole < CollateralPartyRole
+TripartyAgent < CollateralPartyRole
+TakerRole < CollateralPartyRole
+
+[RiskEvaluation--1]
++ ExposureCalculation TransactionRisk CounterpartyRisk IndependentAmount CollateralBalance MarginAmountRequirement
+IndependentAmount * CurrentIndependentAmount -- ExposureCalculation 0..1 RelatedRiskCalculation
+TransactionRisk * TransactionRisk -- ExposureCalculation 1 ExposureCalculation
+CounterpartyRisk * CounterpartyRisk -- ExposureCalculation ? ExposureCalculation
+ExposureCalculation 0..1 VariationMarginRelatedRiskCalculation -- CollateralBalance 1 CurrentVariationMargin
+ExposureCalculation 0..1 SegregatedIndependentAmountRelatedRiskCalculation -- CollateralBalance 1 CurrentSegregatedIndependentAmount
+ExposureCalculation 0..1 VariationMarginAmountRequirementCalculation -- MarginAmountRequirement ? VariationMarginAmountRequirement
+ExposureCalculation 0..1 SegregatedAmountRequirementCalculation -- MarginAmountRequirement * SegregatedAmountRequirement
+! The lower CollateralBalance role overlaps its box. The VariationMarginAmountRequirement text crosses its connector. Verify both ends against the second drawing.
+
+[RiskEvaluation--2]
++ ExposureCalculation TransactionRisk CounterpartyRisk IndependentAmount CollateralBalance MarginAmountRequirement
+IndependentAmount * CurrentIndependentAmount -- ExposureCalculation 0..1 RelatedRiskCalculation
+TransactionRisk * TransactionRisk -- ExposureCalculation 1 ExposureCalculation
+CounterpartyRisk * CounterpartyRisk -- ExposureCalculation ? ExposureCalculation
+ExposureCalculation 0..1 VariationMarginRelatedRiskCalculation -- CollateralBalance 1 CurrentVariationMargin
+ExposureCalculation 0..1 SegregatedIndependentAmountRelatedRiskCalculation -- CollateralBalance 1 CurrentSegregatedIndependentAmount
+ExposureCalculation 0..1 VariationMarginAmountRequirementCalculation -- MarginAmountRequirement * VariationMarginAmountRequirement
+ExposureCalculation 0..1 SegregatedAmountRequirementCalculation -- MarginAmountRequirement * SegregatedAmountRequirement
+! The two requirements and the two balance roles are separate associations. The ExposureCalculation end of the CounterpartyRisk link is crowded.
+
+[MarginCall--1]
++ MarginCall ExpectedCollateralType CollateralMovement Security DefaultFundContribution DefaultFund SystemPartyRole ClearingMemberRole System ClearingSystem CentralClearingCounterpartyRole ExposureCalculation CollateralBalance Collateral
+ClearingMemberRole < SystemPartyRole
+ClearingSystem < System
+MarginCall 0..1 VariationMarginRelatedCall -- ExpectedCollateralType 1 ExpectedVariationMarginType
+MarginCall 0..1 SegregatedIndependentAmountRelatedCall -- ExpectedCollateralType 1 ExpectedSegregatedIndependentAmountType
+MarginCall * MarginCall -- CollateralMovement * CollateralMovement
+MarginCall 1 RelatedMarginCall -- Security * Security
+MarginCall 0..1 RelatedMarginCall -- DefaultFundContribution 1 DefaultFundContribution
+DefaultFundContribution ? Contribution -- DefaultFund * DefaultFund
+ClearingSystem 1 ClearingSystem -- DefaultFund * DefaultFund
+ClearingSystem * System -- CentralClearingCounterpartyRole 0..1 CentralClearingCounterparty
+SystemPartyRole * PartyRole -- System 1..* RelatedSystem
+ExposureCalculation 0..1 VariationMarginRelatedRiskCalculation -- CollateralBalance 1 CurrentVariationMargin
+ExposureCalculation 0..1 SegregatedIndependentAmountRelatedRiskCalculation -- CollateralBalance 1 CurrentSegregatedIndependentAmount
+CollateralBalance 0..1 CollateralBalance -- Collateral * CollateralDescription
+! The Contribution label overlaps a multiplicity. The ExposureCalculation, CollateralBalance and Collateral group is drawn separately from the MarginCall group. Security carries the package label Securities.

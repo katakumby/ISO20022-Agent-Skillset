@@ -344,6 +344,9 @@ class Corpus:
                 or self.manifest["format_version"]!=1 or self.manifest.get("snapshot_id")!=self.snapshot_id):
             raise ValueError("Unsupported or mismatched manifest")
         index=safe_path(self.root,"index.sqlite")
+        with index.open('rb') as stream:
+            if stream.read(48).startswith(b'version https://git-lfs.github.com/spec/v1'):
+                raise ValueError("The search index is a Git LFS pointer. Materialize the registered index.sqlite before offline use.")
         self.db=sqlite3.connect(index.as_uri()+"?mode=ro",uri=True);self.db.row_factory=sqlite3.Row
         self.db.execute("PRAGMA query_only=ON")
         try:
@@ -376,6 +379,7 @@ class Corpus:
             "package_profile":self.manifest.get("package_profile","full"),
             "evidence_archive":self.manifest.get("evidence_archive"),
             "archive_policy":"Detached derived evidence is not located, opened, or attached by retrieval.",
+            "business_models":self.manifest.get("business_models"),
             "reference_files":self.manifest.get("text_file_count"),
             "indexed_documents":self.db.execute("SELECT count(*) FROM documents").fetchone()[0],
             "defaults":self.config,"evidence_policy":"Text only; original inspection requires explicit request and local evidence.",

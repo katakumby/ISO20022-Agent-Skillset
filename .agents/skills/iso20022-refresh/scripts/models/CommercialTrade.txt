@@ -1,0 +1,162 @@
+sha256 5fdf3b4c29845e00456c997b665fbac21cf892fe8a078ac3900b29b501bdfd4e
+[PurchaseOrder--1]
++ Price ProductCharacteristics PurchaseOrder CommercialTrade Country Tolerance Product ProductIdentification ProductQuantity Goods Service ProductCategory
+Goods < Product
+Service < Product
+Price 0..1 Price -- Tolerance 1 PriceTolerance
+Tolerance 1 QuantityTolerance -- ProductQuantity 0..1 Quantity
+Price * UnitPrice -- Product 0..1 UnitPriceProduct
+Price 0..1 GrossPrice -- Product 0..1 GrossPriceProduct
+Price 0..1 NetPrice -- Product 0..1 NetPriceProduct
+ProductCharacteristics * Characteristics -- Product 0..1 Product
+PurchaseOrder * PurchaseOrder -- Product 1..* Product
+PurchaseOrder 0..1 PurchaseOrder -- CommercialTrade - ResultingCommercialTrade
+Product * ProducedProducts -- Country 1 Origin
+Product 0..1 Product -- ProductIdentification * ProductIdentification
+Product 0..1 Product -- ProductCategory * ProductCategory
+ProductQuantity * Quantity -- Product * Product
+! UnitPrice, GrossPrice and NetPrice are separate associations. QuantityTolerance has a minus sign. Country shows package DICO_BusinessComponentsDataTypes. The package captions for Tolerance and ProductQuantity are truncated.
+
+[Obligations--1]
++ Trade Obligation ObligationFulfilment CommercialTrade CommercialTradeSettlement PaymentObligation ProductDeliveryObligation ProductDelivery Payment PurchaseOrder Product
+CommercialTrade < Trade
+PaymentObligation < Obligation
+ProductDeliveryObligation < Obligation
+ProductDelivery < ObligationFulfilment
+Payment < ObligationFulfilment
+Trade 1 Trade -- Obligation * Obligation
+Obligation * ObligationOffset -- ObligationFulfilment 0..1 Offset
+CommercialTrade 0..1 CommercialTrade -- CommercialTradeSettlement * TradeSettlement
+CommercialTrade * ResultingCommercialTrade -- PurchaseOrder 0..1 PurchaseOrder
+CommercialTrade 1 CommercialTrade -- ProductDeliveryObligation * ProductDeliveryObligation
+CommercialTrade 0..1 CommercialTrade -- PaymentObligation * PaymentObligation
+ProductDeliveryObligation 0..1 Obligation -- ProductDelivery * ProductDeliveryOffset
+PaymentObligation * PaymentObligation -- Payment * PaymentOffset
+CommercialTradeSettlement 0..1 TradeSettlement -- ProductDelivery * ProductDelivery
+CommercialTradeSettlement * TradeSettlement -- Payment * Payment
+ProductDelivery 1 Delivery -- Product 1 Product
+PurchaseOrder * PurchaseOrder -- Product 1..* Product
+! Labels overlap at CommercialTrade. Check the two obligation-end pairings against the artwork before relying on their exact multiplicities.
+! The diagram links PaymentObligation with Payment and ProductDeliveryObligation with ProductDelivery. The order of the offsets in the accompanying note A36 appears reversed. The diagram spells the parent ObligationFulfilment with one l after fi.
+
+[Transport--1]
++ Product ProductDelivery Charges Goods Transport Incoterms Packaging ShipmentDateRange TransportByAir TransportByRoad TransportByRail TransportBySea Location
+Goods < Product
+TransportByAir < Transport
+TransportByRoad < Transport
+TransportByRail < Transport
+TransportBySea < Transport
+Product 1 Product -- ProductDelivery 1 Delivery
+ProductDelivery 0..1 ProductDelivery -- Transport * Routing
+Goods 1..* TransportedGoods -- Transport 0..1 Transport
+Packaging 1 Packaging -- Transport 0..1 Transport
+ShipmentDateRange 1 ShipmentDates -- Transport ? RelatedTransport
+Transport 0..1 Transport -- Charges * TransportCharges
+Transport 0..1 Transport -- Incoterms 1 Incoterms
+Transport 0..1 DepartureTransportParameters -- Location 1 PlaceOfDeparture
+Transport 0..1 DestinationTransportParameters -- Location 1 PlaceOfDestination
+Incoterms * Incoterms -- Location 1 Location
+! The Transport-side labels near Packaging and ShipmentDateRange overlap. Incoterms has a minus sign on the association with Transport.
+
+[Invoice--1]
++ Product Price Invoice LineItem Adjustment Charges Allowance
+Charges < Adjustment
+Allowance < Adjustment
+Product 0..1 GrossPriceProduct -- Price 0..1 GrossPrice
+Product 0..1 NetPriceProduct -- Price 0..1 NetPrice
+Product 0..1 UnitPriceProduct -- Price * UnitPrice
+Product 1 InvoicedProduct -- LineItem 0..1 LineItem
+Price 0..1 Price -- Adjustment * PriceAdjustment
+Invoice 0..1 Invoice -- LineItem * LineItem
+LineItem 0..1 RelatedLineItem -- Adjustment 1 FinancialAdjustment
+LineItem 0..1 NetPriceChargeLineItem -- Charges 1 NetPriceCharge
+LineItem 0..1 LogisticsChargeLineItem -- Charges * LogisticsCharge
+LineItem 1 LineItem -- Charges * Charges
+! Three associations join LineItem and Charges. Their multiplicities are closely spaced, so check the individual pairings against the source before relying on them. Tax appears in the notes but has no box in this picture.
+
+[InvoiceFinancing--1]
++ GovernanceRules Jurisdiction Agreement Document FinancialDocument Invoice InvoiceFinancingAgreement Contract Assignment InvoiceFinancingStatus PaymentObligation Instalment
+InvoiceFinancingAgreement < Agreement
+Contract < Agreement
+FinancialDocument < Document
+Invoice < FinancialDocument
+Instalment < PaymentObligation
+GovernanceRules 1 GovernanceRules -- Jurisdiction 1 Jurisdiction
+Jurisdiction 0..1 Jurisdiction -- Agreement * RelatedAgreement
+Document 1 Document -- Agreement * Agreement
+Document * AssociatedDocument -- PaymentObligation 0..1 PaymentObligation
+Invoice 1..* Invoice -- InvoiceFinancingAgreement 1 -
+InvoiceFinancingAgreement - - -- Assignment - Assignment
+InvoiceFinancingAgreement * - -- InvoiceFinancingStatus 1 InvoiceFinancingStatus
+Assignment - RelatedAssignment -- PaymentObligation - PaymentObligation
+! Minus signs mark Jurisdiction and RelatedAgreement on their shared line, Document at Agreement, Assignment at InvoiceFinancingAgreement and both ends of the Assignment to PaymentObligation line. The AssociatedDocument asterisk sits on the edge of FinancialDocument.
+
+[DocumentParties--1]
++ GovernanceRules Jurisdiction Agreement Document FinancialDocument Invoice InvoiceFinancingAgreement Contract Assignment InvoiceFinancingStatus PaymentObligation Instalment
+InvoiceFinancingAgreement < Agreement
+Contract < Agreement
+FinancialDocument < Document
+Invoice < FinancialDocument
+Instalment < PaymentObligation
+GovernanceRules 1 GovernanceRules -- Jurisdiction 1 Jurisdiction
+Jurisdiction 0..1 Jurisdiction -- Agreement * RelatedAgreement
+Document 1 Document -- Agreement * Agreement
+Document * AssociatedDocument -- PaymentObligation 0..1 PaymentObligation
+Invoice 1..* Invoice -- InvoiceFinancingAgreement 1 InvoiceFinancingTransaction
+InvoiceFinancingAgreement - FinancingAgreement -- Assignment - Assignment
+InvoiceFinancingAgreement * InvoiceFinancingTransaction -- InvoiceFinancingStatus 1 InvoiceFinancingStatus
+Assignment - RelatedAssignment -- PaymentObligation - PaymentObligation
+! The worksheet title is DocumentParties. The image shows an invoice financing model with the same component names as InvoiceFinancing but additional association labels. The FinancingAgreement and InvoiceFinancingTransaction labels at the central junction crowd one another. The AssociatedDocument asterisk sits on the edge of FinancialDocument.
+! Minus signs mark Jurisdiction and RelatedAgreement on their shared line, Document at Agreement and both ends of the two Assignment associations.
+
+[CommercialTradeParties--1]
++ Role InvoicePartyRole GoodsPartyRole TransportPartyRole SystemPartyRole TradePartyRole Trade InvoiceFinancingPartyRole Manufacturer Consignee CarrierAgent SubmittingPartyRole System FinancingRequestorRole FirstAgentRole IntermediateAgentRole Carrier Consignor MatchingSystem SellerRole SellerBank CommercialTradePartyRole BuyerBank BuyerRole CommercialTrade ShipFrom ObligorBank RecipientBank ShipTo BillTo
+InvoicePartyRole < Role
+GoodsPartyRole < Role
+TransportPartyRole < Role
+SystemPartyRole < Role
+TradePartyRole < Role
+InvoiceFinancingPartyRole < InvoicePartyRole
+Manufacturer < GoodsPartyRole
+Consignee < TransportPartyRole
+CarrierAgent < TransportPartyRole
+Carrier < TransportPartyRole
+Consignor < TransportPartyRole
+SubmittingPartyRole < SystemPartyRole
+FinancingRequestorRole < InvoiceFinancingPartyRole
+FirstAgentRole < InvoiceFinancingPartyRole
+IntermediateAgentRole < InvoiceFinancingPartyRole
+MatchingSystem < System
+SellerRole < TradePartyRole
+SellerBank < TradePartyRole
+CommercialTradePartyRole < TradePartyRole
+BuyerBank < TradePartyRole
+BuyerRole < TradePartyRole
+ShipFrom < CommercialTradePartyRole
+ObligorBank < CommercialTradePartyRole
+RecipientBank < CommercialTradePartyRole
+ShipTo < CommercialTradePartyRole
+BillTo < CommercialTradePartyRole
+TradePartyRole 1 TradePartyRole -- Trade * Trade
+Trade 1 Trade -- System 1 System
+SystemPartyRole * PartyRole -- System 1..* RelatedSystem
+CommercialTrade - CommercialTrade -- CommercialTradePartyRole - PartyRole
+! The PartyRole label for SystemPartyRole is offset above the upper hierarchy, with an asterisk near TradePartyRole. Confirm this placement before relying on the endpoint. TradePartyRole and both ends of the Trade to System association have minus signs. Several transport package captions are truncated.
+
+[InvoiceTaxReport--1]
++ Trade TradePartyRole Document CommercialTrade CommercialTradePartyRole BuyerRole CommercialTradeSettlement PaymentIdentification Payment Tax TaxPartyRole CurrencyExchange TaxPayer
+CommercialTrade < Trade
+CommercialTradePartyRole < TradePartyRole
+BuyerRole < TradePartyRole
+TaxPayer < TaxPartyRole
+Trade - - -- TradePartyRole - -
+Document - - -- CommercialTrade - -
+CommercialTrade - - -- CommercialTradePartyRole - PartyRole
+CommercialTrade - TradeSettlement -- CommercialTradeSettlement - -
+CommercialTradeSettlement - TradeSettlement -- Payment - -
+Payment - - -- PaymentIdentification - -
+Payment - RelatedPaymentSettlement -- Tax - TaxOnPayment
+Payment - - -- CurrencyExchange - -
+CurrencyExchange - - -- Tax - -
+Tax - - -- TaxPartyRole - PartyRole
+! The image omits multiplicities. One TradeSettlement label is below CommercialTrade and another is below CommercialTradeSettlement. The RelatedPaymentSettlement label overlaps the line to Tax.
